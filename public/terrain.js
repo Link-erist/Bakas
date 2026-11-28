@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const pi = Math.PI;
-const up = new THREE.Vector3(0, 1, 0);
 const gaussian = (value, width) => Math.exp(-((value / width) ** 2));
 const streamX = (z) => 2.25 + 0.65 * Math.sin(z * 0.88 - 0.3);
 const sedimentRoute = (t) => [
@@ -247,8 +246,10 @@ export function mountTerrain(container, initialScenario) {
   const camera = new THREE.PerspectiveCamera(39, 1, 0.1, 90);
   camera.position.set(11.3, 9.8, 14.3);
   const controls = new OrbitControls(camera, renderer.domElement);
+  renderer.domElement.style.touchAction = 'pan-y pinch-zoom';
   controls.target.set(0, 0.65, 0);
   controls.enablePan = false;
+  controls.enableZoom = false;
   controls.minDistance = 10;
   controls.maxDistance = 35;
   controls.maxPolarAngle = pi * 0.47;
@@ -296,7 +297,23 @@ export function mountTerrain(container, initialScenario) {
         return;
       }
       const offset = camera.position.clone().sub(controls.target);
-      offset.applyAxisAngle(up, direction === 'left' ? -pi / 9 : pi / 9);
+      const orbit = new THREE.Spherical().setFromVector3(offset);
+      if (direction === 'left' || direction === 'right') {
+        orbit.theta += direction === 'left' ? -pi / 9 : pi / 9;
+      } else if (direction === 'up' || direction === 'down') {
+        orbit.phi = THREE.MathUtils.clamp(
+          orbit.phi + (direction === 'up' ? -pi / 14 : pi / 14),
+          pi / 12,
+          controls.maxPolarAngle,
+        );
+      } else {
+        orbit.radius = THREE.MathUtils.clamp(
+          orbit.radius * (direction === 'closer' ? 0.84 : 1.19),
+          controls.minDistance,
+          controls.maxDistance,
+        );
+      }
+      offset.setFromSpherical(orbit);
       camera.position.copy(controls.target).add(offset);
       controls.update();
     },

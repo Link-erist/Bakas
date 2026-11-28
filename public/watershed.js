@@ -1,15 +1,10 @@
 const terrain = document.querySelector('#terrain');
-const scenarioNote = document.querySelector('#scenario-note');
 const modelStatus = document.querySelector('#model-status');
 const modelView = document.querySelector('#model-view');
+const scenarioButtons = [...document.querySelectorAll('button[data-scenario]')];
 const rainButton = document.querySelector('#rain-button');
 const rainNote = document.querySelector('#rain-note');
 const duration = 4800;
-const scenarios = {
-  forested: 'Vegetation and roots help hold soil in place. Rain still runs downhill into the stream.',
-  disturbed: 'Exposed soil and rock can send more sediment downhill. The brown channel shows one possible path into the stream.',
-  controls: 'A diversion channel and settling pond can slow runoff and trap some sediment. Their effectiveness depends on design, upkeep, and storm size.',
-};
 const runoffNotes = {
   forested: 'Runoff gathers in the stream. Vegetation helps hold soil on the slope.',
   disturbed: 'Runoff carries loose sediment from exposed ground into the stream.',
@@ -22,14 +17,12 @@ let rainState = 'ready';
 let startedAt;
 let rainFrame;
 
-for (const button of document.querySelectorAll('[data-scenario]')) {
-  if (button === terrain) continue;
+for (const button of scenarioButtons) {
   button.addEventListener('click', () => {
     scenario = button.dataset.scenario;
-    for (const option of document.querySelectorAll('button[data-scenario]')) {
+    for (const option of scenarioButtons) {
       option.setAttribute('aria-pressed', String(option === button));
     }
-    scenarioNote.textContent = scenarios[scenario];
     terrain.dataset.scenario = scenario;
     model?.setScenario(scenario);
     if (rainState === 'done') rainNote.textContent = runoffNotes[scenario];
@@ -96,6 +89,9 @@ window.addEventListener('bakas:motion', ({ detail }) => {
   if (!detail && (rainState === 'paused' || rainState === 'playing')) {
     elapsed = duration;
     setRainState('done');
+  } else if (!detail && rainState === 'ready') {
+    elapsed = duration;
+    setRainState('done');
   } else if (rainState !== 'playing') {
     setRainState(rainState);
   }
@@ -111,7 +107,7 @@ async function loadModel() {
     terrain.classList.add('three-ready');
     drawRain();
     modelView.hidden = false;
-    modelStatus.textContent = 'Drag to rotate · Pinch or scroll to zoom';
+    modelStatus.textContent = 'Drag to rotate or use the view controls.';
   } catch {
     modelStatus.textContent = '3D is unavailable on this device. The diagrams and scenario controls still work.';
   }

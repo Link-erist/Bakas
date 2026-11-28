@@ -33,11 +33,11 @@ export const cases = [
   },
   {
     id: 'dinagat', name: 'Cagdianao', place: 'Dinagat Islands', region: 'Mindanao',
-    location: [125.67, 9.93], markerOffset: [-21, 15],
-    mineral: 'Nickel laterite', context: 'Environmental certificate issued in 2026',
-    event: 'In June 2026, the Philippine Mining Development Corporation announced an Environmental Compliance Certificate for its proposed project in Boa, Legaspi, and Valencia.',
-    takeaway: 'The announced certificate covers 2,700 hectares of the project area. Check the approved clearance footprint and water protection conditions to understand what that area represents.',
-    sources: [['PMDC certificate announcement', 'https://pmdc.gov.ph/pmdc-secures-ecc-for-dinagat-nickel-ore-project/']],
+    location: [125.67, 10.14], markerOffset: [-21, 15],
+    mineral: 'Nickel laterite', context: 'Satellite comparison and permit records',
+    event: 'DENR records document an existing nickel mine near Valencia and a separate 2026 environmental certificate for a proposed project in Boa, Legaspi, and Valencia.',
+    takeaway: 'Dated satellite images show where the surface changed. Project agreements and inspection records are needed to connect those changes to specific operations.',
+    sources: [['Valencia mining agreement', 'https://resourcecontracts.org/contract/ocds-591adf-6822686270'], ['DENR project list, June 2026', 'https://eia.emb.gov.ph/wp-content/uploads/2026/10/Validated-List-of-ECPs-as-of-June-2026.pdf']],
   },
   {
     id: 'tampakan', name: 'Tampakan', place: 'South Cotabato', region: 'Mindanao',

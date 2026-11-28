@@ -6,15 +6,25 @@ const markerLayer = document.querySelector('#map-markers');
 const mapCount = document.querySelector('#map-count');
 const mapStatus = document.querySelector('#map-status');
 const mapWorld = document.querySelector('.map-world');
+const mapSelection = document.querySelector('#map-selection');
+const mapSelectionName = document.querySelector('#map-selection-name');
+const mapSelectionPlace = document.querySelector('#map-selection-place');
+const regionLabels = [...document.querySelectorAll('[data-map-region]')];
 const resetButton = document.querySelector('#reset-map');
 const detailJump = document.querySelector('.jump-to-case');
 const regionButtons = [...document.querySelectorAll('[data-region]')];
 const markers = new Map();
 const listButtons = new Map();
 const pinPositions = new Map();
+const regionViews = {
+  Luzon: [0.49, 0.40, 1.49],
+  Visayas: [0.64, 0.57, 1.60],
+  Mindanao: [0.68, 0.70, 1.51],
+};
 let selected = 'marcopper';
 let region = 'all';
 let detailAnimation;
+let mapLabelAnimation;
 detail.tabIndex = -1;
 
 function element(tag, className, content) {
@@ -47,7 +57,7 @@ for (const [index, site] of cases.entries()) {
 
   const pin = element('button', 'map-pin', number);
   pin.type = 'button';
-  pin.setAttribute('aria-label', site.name + ', ' + site.place);
+  pin.setAttribute('aria-label', number + ' ' + site.name + ', ' + site.place);
   pin.setAttribute('aria-controls', 'case-detail');
   pin.title = site.name;
   pin.addEventListener('click', () => selectSite(site.id));
@@ -55,7 +65,7 @@ for (const [index, site] of cases.entries()) {
     const frame = mapWorld.parentElement.getBoundingClientRect();
     const bounds = pin.getBoundingClientRect();
     if (bounds.top < frame.top || bounds.bottom > frame.bottom || bounds.left < frame.left || bounds.right > frame.right) {
-      showMap();
+      showMap({ islandGroup: region });
     }
   });
   point.append(pin);
@@ -74,12 +84,44 @@ for (const [index, site] of cases.entries()) {
   listButtons.set(site.id, row);
 }
 
-function showMap(id) {
-  const [x, y] = pinPositions.get(id) ?? [0.5, 0.5];
-  mapWorld.style.setProperty('--camera-x', ((0.5 - x) * 62) + '%');
-  mapWorld.style.setProperty('--camera-y', ((0.5 - y) * 57) + '%');
-  mapWorld.style.setProperty('--camera-scale', id ? '1.28' : '1');
-  resetButton.setAttribute('aria-disabled', String(!id));
+function showMap({ site, islandGroup } = {}) {
+  const home = !site && !regionViews[islandGroup];
+  let [x, y, scale] = regionViews[islandGroup] ?? [0.5, 0.5, 1];
+  if (site) {
+    [x, y] = pinPositions.get(site.id);
+    scale = region === 'all' ? 1.35 : 1.67;
+  }
+  const visiblePins = cases.filter((item) => region === 'all' || item.region === region)
+    .map((item) => pinPositions.get(item.id));
+  const cameraOffset = (axis, position) => {
+    const transformed = visiblePins.map((point) => (point[axis] - 0.5) * scale + 0.5);
+    const min = Math.max(1 - scale, 0.085 - Math.min(...transformed));
+    const max = Math.min(scale - 1, 0.915 - Math.max(...transformed));
+    return Math.max(min, Math.min(max, (0.5 - position) * 1.15));
+  };
+  mapWorld.style.setProperty('--camera-x', (cameraOffset(0, x) * 100) + '%');
+  mapWorld.style.setProperty('--camera-y', (cameraOffset(1, y) * 100) + '%');
+  mapWorld.style.setProperty('--camera-scale', scale);
+  mapWorld.style.setProperty('--pin-scale', 1 / scale);
+  resetButton.setAttribute('aria-disabled', String(home));
+  mapSelection.hidden = home;
+  const activeRegion = site?.region ?? islandGroup;
+  for (const label of regionLabels) {
+    label.classList.toggle('is-current-region', label.dataset.mapRegion === activeRegion);
+  }
+  if (!home) {
+    mapSelectionName.textContent = site?.name ?? islandGroup;
+    mapSelectionPlace.textContent = site
+      ? site.place + ' · ' + site.region
+      : visiblePins.length + (visiblePins.length === 1 ? ' case' : ' cases');
+    mapLabelAnimation?.cancel();
+    if (document.documentElement.dataset.motion === 'on') {
+      mapLabelAnimation = mapSelection.animate(
+        [{ opacity: .78, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 365, easing: 'cubic-bezier(.2,.74,.21,1)' },
+      );
+    }
+  }
 }
 
 function selectSite(id, focusMap = true) {
@@ -105,15 +147,15 @@ function selectSite(id, focusMap = true) {
   }
   detail.replaceChildren(meta, heading, tags, facts, references);
   if (document.getElementById(id + '-story')) {
-    const story = element('a', 'story-link', 'Read the photo timeline');
+    const story = element('a', 'story-link', 'Explore the case story');
     story.href = '#' + id + '-story';
     references.before(story);
   }
-  if (focusMap) showMap(id);
+  if (focusMap) showMap({ site });
   detailAnimation?.cancel();
   if (focusMap && document.documentElement.dataset.motion === 'on') {
     detailAnimation = detail.animate(
-      [{ opacity: 0.55, transform: 'translateY(7px)' }, { opacity: 1, transform: 'translateY(0)' }],
+      [{ opacity: 0.88, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }],
       { duration: 340, easing: 'cubic-bezier(.2,.74,.21,1)' },
     );
   }
@@ -138,9 +180,10 @@ function filterSites(nextRegion) {
   for (const button of regionButtons) {
     button.setAttribute('aria-pressed', String(button.dataset.region === region));
   }
-  mapCount.textContent = matches.length + (matches.length === 1 ? ' case' : ' cases');
+  const regionName = region === 'all' ? '' : ' ' + region;
+  mapCount.textContent = matches.length + regionName + (matches.length === 1 ? ' case' : ' cases');
   if (!matches.some((site) => site.id === selected)) selectSite(matches[0].id, false);
-  showMap(region === 'all' ? undefined : selected);
+  showMap({ islandGroup: region });
 }
 
 for (const button of regionButtons) {
@@ -148,7 +191,10 @@ for (const button of regionButtons) {
 }
 resetButton.addEventListener('click', () => showMap());
 detailJump.addEventListener('click', () => detail.focus({ preventScroll: true }));
-window.addEventListener('bakas:motion', () => detailAnimation?.cancel());
+window.addEventListener('bakas:motion', () => {
+  detailAnimation?.cancel();
+  mapLabelAnimation?.cancel();
+});
 selectSite(selected, false);
 showMap();
 

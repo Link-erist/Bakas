@@ -35,17 +35,16 @@
         <a href="#watershed">3D watershed</a>
         <a href="#act">Take action</a>
       </nav>
-      <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>Reduce motion</button>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section id="atlas" class="atlas-section" aria-labelledby="atlas-title">
       <div class="wrap">
         <div class="atlas-grid">
           <div class="atlas-lead">
-            <h1 id="atlas-title">What mining<br>leaves behind</h1>
-            <p>Six cases across the Philippine uplands. Pick a place to see what happened and where the evidence leads.</p>
+            <h1 id="atlas-title"><span data-reveal>What mining</span><br><span data-reveal>leaves behind</span></h1>
+            <p data-reveal>Six cases across the Philippine uplands. Pick a place to see what happened and where the evidence leads.</p>
             <div class="filters" role="group" aria-label="Filter cases by island group">
               <button type="button" data-region="all" aria-pressed="true">All cases</button>
               <button type="button" data-region="Luzon" aria-pressed="false">Luzon</button>
@@ -69,9 +68,9 @@
               <path id="coastline" fill-rule="evenodd"></path>
               <image href="./assets/philippines-relief.webp" width="570" height="655" clip-path="url(#land-clip)" preserveAspectRatio="none" class="map-relief"></image>
               <g class="map-labels">
-                <text x="325" y="153">LUZON</text>
-                <text x="461" y="359">VISAYAS</text>
-                <text x="412" y="588">MINDANAO</text>
+                <text x="325" y="153" data-map-region="Luzon">LUZON</text>
+                <text x="461" y="359" data-map-region="Visayas">VISAYAS</text>
+                <text x="412" y="588" data-map-region="Mindanao">MINDANAO</text>
                 <text class="water-label" x="96" y="304"><tspan x="96">West Philippine</tspan><tspan x="96" dy="25">Sea</tspan></text>
                 <text class="water-label" x="501" y="245"><tspan x="501">Philippine</tspan><tspan x="501" dy="25">Sea</tspan></text>
                 <text class="water-label" x="145" y="540">Sulu Sea</text>
@@ -81,6 +80,9 @@
             </div>
             <div class="map-sweep" aria-hidden="true"></div>
             <div class="map-north" aria-hidden="true"><svg viewBox="0 0 24 30" width="20" height="25" fill="none"><path d="m12 2 8 22-8-5-8 5L12 2Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v17l-8 5L12 2Z" fill="currentColor"/></svg><span>N</span></div>
+            <div class="map-selection" id="map-selection" aria-hidden="true" hidden>
+              <strong id="map-selection-name"></strong><span id="map-selection-place"></span>
+            </div>
             <div id="map-status" class="map-status" role="status" hidden></div>
           </div>
           <div class="map-foot"><span>Approximate locations</span><a class="jump-to-case" href="#case-detail">View selected case</a><a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener">Natural Earth</a></div>
@@ -101,8 +103,8 @@
     <section id="stories" class="stories-section" aria-labelledby="stories-title">
       <div class="wrap">
         <div class="section-head story-intro">
-          <h2 id="stories-title">Two places, two kinds of risk</h2>
-          <p>Follow a documented tailings spill in Marinduque and a typhoon-triggered landslide in a Benguet mining district.</p>
+          <h2 id="stories-title">What the record shows</h2>
+          <p>Follow a tailings spill in Marinduque, a rainfall-triggered landslide in Benguet, and changes captured by satellite on Dinagat Island.</p>
         </div>
 
         <article class="story" id="marcopper-story" data-story aria-labelledby="marcopper-title">
@@ -131,17 +133,15 @@
 
         <article class="story story-reverse" id="itogon-story" data-story aria-labelledby="itogon-title">
           <div class="story-media">
-            <figure data-photo="slope">
+            <div class="image-pair">
+            <figure>
               <img src="./assets/itogon-ucab.webp" alt="The exposed upper slope cuts across a road near homes in Ucab, Itogon." width="578" height="434" loading="lazy">
               <figcaption>Where the slope began to fail. <a href="https://nhess.copernicus.org/articles/21/1531/2021/#Ch1.F5" target="_blank" rel="noopener">Abancó and colleagues, CC BY 4.0</a></figcaption>
             </figure>
-            <figure data-photo="runout" hidden>
+            <figure>
               <img src="./assets/itogon-runout.webp" alt="Loose rock and earth fill the valley below the failed slope in Ucab." width="578" height="434" loading="lazy">
               <figcaption>Looking downhill from the road along the debris path. <a href="https://nhess.copernicus.org/articles/21/1531/2021/#Ch1.F5" target="_blank" rel="noopener">Abancó and colleagues, CC BY 4.0</a></figcaption>
             </figure>
-            <div class="photo-options" role="group" aria-label="Compare photos of the Ucab landslide" hidden>
-              <button type="button" data-view-photo="slope" aria-pressed="true">Upper slope</button>
-              <button type="button" data-view-photo="runout" aria-pressed="false">Debris path</button>
             </div>
             <div class="story-route" aria-hidden="true">
               <svg viewBox="0 0 540 52" preserveAspectRatio="none"><path class="route-base" d="M8 9C115 7 172 10 268 21S426 47 532 42"/><path class="route-flow" pathLength="1" d="M8 9C115 7 172 10 268 21S426 47 532 42"/></svg>
@@ -160,6 +160,39 @@
             <a class="evidence-link" href="https://nhess.copernicus.org/articles/21/1531/2021/" target="_blank" rel="noopener">Read the landslide study</a>
           </div>
         </article>
+
+        <article class="story story-satellite" id="dinagat-story" data-story aria-labelledby="dinagat-title">
+          <header class="section-head satellite-intro">
+            <div>
+              <h3 id="dinagat-title">A nickel landscape from orbit</h3>
+              <p>Cagdianao, Dinagat Islands · Nickel laterite</p>
+            </div>
+            <p>Two Sentinel-2 passes show the same area around Valencia, seven years apart. Use the coastline and headland to line up the scenes and compare exposed ground and road patterns.</p>
+          </header>
+          <div class="image-pair satellite-pair">
+            <figure>
+              <img src="./assets/dinagat-early.webp" alt="Sentinel-2 image from 2018 showing an orange-brown exposed area on the headland, with greener terrain along the southern coast." width="905" height="771" loading="lazy">
+              <figcaption><time datetime="2018-05-07">7 May 2018</time>Earlier satellite view</figcaption>
+            </figure>
+            <figure>
+              <img src="./assets/dinagat-late.webp" alt="Sentinel-2 image from 2025 showing more visible orange-brown patches and tracks south of the same headland." width="905" height="771" loading="lazy">
+              <figcaption><time datetime="2025-05-10">10 May 2025</time>Later satellite view</figcaption>
+            </figure>
+          </div>
+          <p class="image-credit">Same extent and scale. Contains modified Copernicus Sentinel data (2018, 2025). <a href="https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_51PYM_20180507_0_L2A" target="_blank" rel="noopener">2018 scene record</a> · <a href="https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_51PYM_20250510_0_L2A" target="_blank" rel="noopener">2025 scene record</a></p>
+          <div class="satellite-notes">
+            <div>
+              <h4 data-reveal>Read the images with the records</h4>
+              <p>The headland already has exposed ground in 2018. In the later view, bare-looking patches and tracks are more visible farther south. Compare dated site records and permit boundaries before linking a patch to an operator. Use field measurements to check water quality.</p>
+              <a class="evidence-link" href="https://resourcecontracts.org/contract/ocds-591adf-6822686270" target="_blank" rel="noopener">Read the Valencia mining agreement</a>
+            </div>
+            <ol class="timeline" aria-label="Cagdianao timeline">
+              <li data-step><time datetime="1999-04-14">April 1999</time><h4>Valencia nickel facilities receive an ECC</h4><p>DENR records list the Environmental Compliance Certificate for Cagdianao Mining Corporation’s project. <a href="https://eia.emb.gov.ph/wp-content/uploads/2024/08/Update-list-of-ECPs-with-ECC-Jan-June-2024.pdf" target="_blank" rel="noopener">DENR project list</a></p></li>
+              <li data-step><span class="timeline-date"><time datetime="2018">2018</time> and <time datetime="2025">2025</time></span><h4>Sentinel-2 captures the comparison</h4><p>Both images show the area after mining was already documented in Valencia.</p></li>
+              <li data-step><time datetime="2026-06-16">June 2026</time><h4>A separate proposed project receives an ECC</h4><p>DENR lists a separate certificate for the Philippine Mining Development Corporation proposal in Boa, Legaspi, and Valencia. <a href="https://eia.emb.gov.ph/wp-content/uploads/2026/10/Validated-List-of-ECPs-as-of-June-2026.pdf" target="_blank" rel="noopener">DENR 2026 project list</a></p></li>
+            </ol>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -168,12 +201,11 @@
         <div class="watershed-text">
           <h2 id="watershed-title">From ridge to river</h2>
           <p>A watershed is the land that drains into a common river or lake. Change how water moves across a slope and the effects can reach far beyond the mine.</p>
-          <div class="model-stages" role="group" aria-label="Compare watershed scenarios">
-            <button type="button" data-scenario="forested" aria-pressed="true">Forested slope</button>
-            <button type="button" data-scenario="disturbed" aria-pressed="false">Open pit</button>
-            <button type="button" data-scenario="controls" aria-pressed="false">With controls</button>
-          </div>
-          <p id="scenario-note" class="scenario-note" aria-live="polite">Vegetation and roots help hold soil in place. Rain still runs downhill into the stream.</p>
+          <ul class="model-stages" aria-label="Compare watershed scenarios">
+            <li><button type="button" data-scenario="forested" aria-pressed="true">Forested slope</button><p>Vegetation helps hold soil in place. Rain still runs downhill into the stream.</p></li>
+            <li><button type="button" data-scenario="disturbed" aria-pressed="false">Open pit</button><p>Runoff can carry loose sediment from exposed ground into the stream.</p></li>
+            <li><button type="button" data-scenario="controls" aria-pressed="false">With controls</button><p>A diversion and settling pond can slow runoff and trap some sediment.</p></li>
+          </ul>
           <ol class="model-key" aria-label="Landmarks shown on the model">
             <li><span class="key-dot ridge"></span>Upland slope</li>
             <li><span class="key-dot river"></span>Stream</li>
@@ -187,10 +219,14 @@
             <div class="terrain-fallback" aria-hidden="true"><span class="hill hill-back"></span><span class="hill hill-front"></span><span class="fallback-stream"></span><span class="fallback-homes"></span></div>
           </div>
           <div class="model-footer">
-            <span id="model-status" role="status">Loading the 3D model…</span>
+            <span id="model-status" role="status">Watershed illustration</span>
             <div class="model-view" id="model-view" role="group" aria-label="Model view controls" hidden>
               <button type="button" data-view="left" aria-label="Rotate model left">Turn left</button>
               <button type="button" data-view="right" aria-label="Rotate model right">Turn right</button>
+              <button type="button" data-view="up" aria-label="Tilt model view up">Tilt up</button>
+              <button type="button" data-view="down" aria-label="Tilt model view down">Tilt down</button>
+              <button type="button" data-view="closer" aria-label="Zoom in on the model">Zoom in</button>
+              <button type="button" data-view="farther" aria-label="Zoom out from the model">Zoom out</button>
               <button type="button" data-view="reset">Reset view</button>
             </div>
           </div>
@@ -206,37 +242,34 @@
           <p>If you’re looking into a mine near you, start with a place, a date, and a specific question.</p>
         </div>
         <div class="action-guide">
-          <details open>
-            <summary>Find the project record</summary>
+          <article>
+            <h3 data-reveal>Find the project record</h3>
             <p>Search by the operator or project name. Compare the approved location and conditions against what you want to understand. Keep the certificate number and date.</p>
             <a href="https://eiais.emb.gov.ph/internal/public/Approved.aspx" target="_blank" rel="noopener">Search DENR approval records</a>
-          </details>
-          <details>
-            <summary>Document what you can observe</summary>
+          </article>
+          <article>
+            <h3 data-reveal>Document what you can observe</h3>
             <p>From a safe public location, note where and when you saw the change. Keep original photos and describe what’s visible, such as cloudy water after rain. Leave the cause open until you have supporting records.</p>
             <a href="https://hazardhunter.georisk.gov.ph/" target="_blank" rel="noopener">Check the area’s mapped hazards</a>
-          </details>
-          <details>
-            <summary>Ask a specific question</summary>
+          </article>
+          <article>
+            <h3 data-reveal>Ask a specific question</h3>
             <p>Contact the responsible regional office. Give the location, dates, and source documents you found. Ask for records that can answer your question, such as recent monitoring results or inspection findings.</p>
             <a href="https://mgb.gov.ph/" target="_blank" rel="noopener">Find Mines and Geosciences Bureau offices</a>
-          </details>
+          </article>
         </div>
       </div>
-      <div class="wrap" hidden id="record-check">
+      <div class="wrap" id="record-check">
         <div class="record-layout">
           <div>
-            <h3>Which record would you ask for?</h3>
+            <h3 data-reveal>What can each record tell you?</h3>
             <p>A river runs cloudy after rain. You want to know whether water quality changes downstream of a mine.</p>
           </div>
-          <div>
-            <div class="record-options" role="group" aria-label="Choose a record to check">
-              <button type="button" data-record="photo" aria-pressed="false">A river photo</button>
-              <button type="button" data-record="permit" aria-pressed="false">A permit</button>
-              <button type="button" data-record="sample" aria-pressed="false">Water test results</button>
-            </div>
-            <p id="record-feedback" role="status">Choose one to see what it can tell you.</p>
-          </div>
+          <dl class="record-options">
+            <div><dt>A river photo</dt><dd>Shows the water’s appearance at one location and time.</dd></div>
+            <div><dt>A permit</dt><dd>Lists the conditions the operator should follow.</dd></div>
+            <div><dt>Water test results</dt><dd>Compare upstream and downstream samples from similar dates. Repeat sampling can help distinguish a persistent change from a one-off observation.</dd></div>
+          </dl>
         </div>
       </div>
     </section>
@@ -247,22 +280,22 @@
         <p>Mining can provide jobs, metals, and public revenue. To judge whether it goes too far, ask how much land is disturbed, what pressure nearby projects add, and who bears the costs.</p>
       </div>
       <div class="impact-list">
-        <details open>
-          <summary><span>01</span><strong>Water and mine waste</strong></summary>
+        <article>
+          <h3>Water and mine waste</h3>
           <div><p>Rain can carry loose soil into streams. Some exposed rock can also create acidic water that carries dissolved metals. Tailings, the fine waste left after ore processing, can pose long-term storage risks.</p><p><b>Look for</b> upstream and downstream test results across seasons, and a tailings inspection or emergency plan.</p><a href="https://www.epa.gov/nps/abandoned-mine-drainage" target="_blank" rel="noopener">U.S. EPA guide to mine drainage</a></div>
-        </details>
-        <details>
-          <summary><span>02</span><strong>Forests and steep slopes</strong></summary>
+        </article>
+        <article>
+          <h3>Forests and steep slopes</h3>
           <div><p>Pits, waste piles, and roads can clear and divide habitat. On steep ground, slope cuts and changed drainage can increase instability. Heavy rain, geology, and existing land use also shape the risk.</p><p><b>Look for</b> proposed clearing limits, slope hazard maps, and rehabilitation targets measured over time.</p><a href="https://nhess.copernicus.org/articles/21/1531/2021/" target="_blank" rel="noopener">Research on rainfall and landslides in Itogon</a></div>
-        </details>
-        <details>
-          <summary><span>03</span><strong>People, land, and closure</strong></summary>
+        </article>
+        <article>
+          <h3>People, land, and closure</h3>
           <div><p>Host communities may gain jobs and revenue while people farther downstream face different risks. Effects on land access, farms, and water can last after extraction ends.</p><p><b>Look for</b> who was consulted, who monitors commitments, and who pays for rehabilitation and post-closure care.</p><a href="https://lawphil.net/statutes/repacts/ra1995/ra_7942_1995.html" target="_blank" rel="noopener">Philippine Mining Act</a></div>
-        </details>
-        <details>
-          <summary><span>04</span><strong>Combined pressure on a watershed</strong></summary>
+        </article>
+        <article>
+          <h3>Combined pressure on a watershed</h3>
           <div><p>Several mines, roads, and waste areas can drain into the same river. Their clearing, sediment, and water use can add up alongside farming, construction, and other activity upstream.</p><p><b>Look for</b> an assessment that considers the whole watershed, including nearby activity and existing pollution.</p><a href="https://www.epa.gov/sites/default/files/2014-04/documents/miningvol1.pdf" target="_blank" rel="noopener">Technical guide to mining impact assessments</a></div>
-        </details>
+        </article>
       </div>
     </section>
 
