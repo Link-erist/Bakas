@@ -1,4 +1,4 @@
-import { copyFile, cp, mkdir } from 'node:fs/promises';
+import { copyFile, cp, mkdir, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,6 +17,7 @@ const dependencies = [
   ['@fontsource-variable/manrope/LICENSE', 'manrope-LICENSE.txt'],
 ];
 
+await rm(dist, { recursive: true, force: true });
 await cp(join(root, 'public'), dist, { recursive: true });
 await Promise.all(dependencies.map(async ([source, output]) => {
   const destination = join(vendor, output);
