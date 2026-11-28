@@ -1,0 +1,526 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T23:18:51.000Z",
+  "title": "Design System: Bakas",
+  "extensions": {
+    "colorMeta": {
+      "chart": {
+        "role": "neutral",
+        "displayName": "Chart Card",
+        "canonical": "oklch(96.9% 0.004 121.6)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242423",
+          "#3f403e",
+          "#5d5e5c",
+          "#80807e",
+          "#a4a5a3",
+          "#cacbc9",
+          "#eeeeed"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Label White",
+        "canonical": "oklch(98.8% 0.003 106.4)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242423",
+          "#40403f",
+          "#5e5e5c",
+          "#80807f",
+          "#a5a5a3",
+          "#cacac9",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Field Ink",
+        "canonical": "oklch(23.5% 0.009 137.8)",
+        "tonalRamp": [
+          "#0a0b0a",
+          "#232522",
+          "#3e413d",
+          "#5b5f5a",
+          "#7e817d",
+          "#a3a5a2",
+          "#c9cbc8",
+          "#edefed"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Weathered Ink",
+        "canonical": "oklch(42.1% 0.013 136.6)",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#222521",
+          "#3d413c",
+          "#5b5f59",
+          "#7d827b",
+          "#a2a6a0",
+          "#c8ccc7",
+          "#edefec"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Pencil Rule",
+        "canonical": "oklch(85.5% 0.012 128.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#232521",
+          "#3e413c",
+          "#5c5f59",
+          "#7e827b",
+          "#a3a6a0",
+          "#c9cbc7",
+          "#edefec"
+        ]
+      },
+      "chart-hover": {
+        "role": "neutral",
+        "displayName": "Chart Hover",
+        "canonical": "oklch(93.4% 0.010 119.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242422",
+          "#3f403c",
+          "#5d5e59",
+          "#7f817b",
+          "#a4a5a0",
+          "#cacbc7",
+          "#eeefec"
+        ]
+      },
+      "water": {
+        "role": "primary",
+        "displayName": "Clear-River Teal",
+        "canonical": "oklch(49.9% 0.065 200.9)",
+        "tonalRamp": [
+          "#010e0f",
+          "#0b292b",
+          "#1e474a",
+          "#31676b",
+          "#538b8f",
+          "#82aeb1",
+          "#b1d2d4",
+          "#ddf4f5"
+        ]
+      },
+      "water-deep": {
+        "role": "primary",
+        "displayName": "Deep Channel Teal",
+        "canonical": "oklch(38.6% 0.051 202.9)",
+        "tonalRamp": [
+          "#030d0f",
+          "#13282a",
+          "#274648",
+          "#3e6569",
+          "#5e898d",
+          "#8aacaf",
+          "#b7d0d2",
+          "#e1f2f4"
+        ]
+      },
+      "gley": {
+        "role": "secondary",
+        "displayName": "Gley Green",
+        "canonical": "oklch(49.3% 0.036 159.1)",
+        "tonalRamp": [
+          "#050e08",
+          "#17281f",
+          "#2f4639",
+          "#4b6456",
+          "#6b8476",
+          "#92a89b",
+          "#bcccc2",
+          "#e8f1eb"
+        ]
+      },
+      "ochre": {
+        "role": "secondary",
+        "displayName": "Ochre 10YR",
+        "canonical": "oklch(67.6% 0.118 71.8)",
+        "tonalRamp": [
+          "#160700",
+          "#361e00",
+          "#5b3700",
+          "#825200",
+          "#a8742b",
+          "#c69c67",
+          "#e5c49e",
+          "#ffebd0"
+        ]
+      },
+      "laterite": {
+        "role": "secondary",
+        "displayName": "Laterite Red",
+        "canonical": "oklch(50.5% 0.137 34.0)",
+        "tonalRamp": [
+          "#1b0301",
+          "#411309",
+          "#6a281a",
+          "#963f2b",
+          "#bf614b",
+          "#dc8d7b",
+          "#f6baab",
+          "#ffe3d9"
+        ]
+      },
+      "laterite-deep": {
+        "role": "secondary",
+        "displayName": "Laterite Deep",
+        "canonical": "oklch(44.4% 0.122 34.0)",
+        "tonalRamp": [
+          "#1a0401",
+          "#3e160d",
+          "#662c1f",
+          "#904432",
+          "#b96552",
+          "#d69080",
+          "#f2bcaf",
+          "#ffe5db"
+        ]
+      },
+      "umber": {
+        "role": "tertiary",
+        "displayName": "Raw Umber",
+        "canonical": "oklch(39.0% 0.055 55.7)",
+        "tonalRamp": [
+          "#120904",
+          "#2f2016",
+          "#503a2b",
+          "#745743",
+          "#997963",
+          "#b99f8d",
+          "#dbc6b8",
+          "#faebe2"
+        ]
+      },
+      "tailings": {
+        "role": "tertiary",
+        "displayName": "Tailings Grey",
+        "canonical": "oklch(64.0% 0.012 112.5)",
+        "tonalRamp": [
+          "#0b0b09",
+          "#242421",
+          "#40403b",
+          "#5d5e58",
+          "#80817a",
+          "#a4a59f",
+          "#cacbc6",
+          "#eeefec"
+        ]
+      },
+      "silt": {
+        "role": "tertiary",
+        "displayName": "Silt Tan",
+        "canonical": "oklch(69.9% 0.071 81.0)",
+        "tonalRamp": [
+          "#110a01",
+          "#2d220d",
+          "#4d3d1f",
+          "#705a32",
+          "#947c52",
+          "#b5a280",
+          "#d7c9af",
+          "#f7eddc"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Opener headline only; Archivo at 72% width, uppercase."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Chapter band headings, uppercase condensed caps."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Story, case and satellite headings."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Timeline entries, step titles, index headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading copy, held to a 34-42rem measure."
+      },
+      "interface": {
+        "displayName": "Interface",
+        "purpose": "Nav, buttons, captions, credits and row names."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Label headings, label rows, dates, case numbers, callouts. Measurement only."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Big tabular numbers in ruled data columns."
+      }
+    },
+    "shadows": [
+      {
+        "name": "label-on-field",
+        "value": "0 .6rem 1.6rem #0b1f2133",
+        "purpose": "Sample label lifted off the opener field."
+      },
+      {
+        "name": "band-label",
+        "value": "0 .5rem 1.4rem #1c1f1b2e",
+        "purpose": "Sample label on a chapter band."
+      },
+      {
+        "name": "tag-on-map",
+        "value": "0 .4rem 1rem #0a1f2140",
+        "purpose": "Map selection tag."
+      },
+      {
+        "name": "pin",
+        "value": "0 .2rem .45rem #0a1f2155",
+        "purpose": "Map pins."
+      },
+      {
+        "name": "handle",
+        "value": "0 .35rem .9rem #0a1f2155",
+        "purpose": "Compare slider handle."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Default easing for CSS and scripted transitions."
+      },
+      {
+        "name": "state",
+        "value": "180-300ms",
+        "purpose": "Hover, pressed, colour and marker transitions."
+      },
+      {
+        "name": "header",
+        "value": "280ms",
+        "purpose": "Header switching between over-opener and solid."
+      },
+      {
+        "name": "camera",
+        "value": "760ms",
+        "purpose": "Map camera and pin scale moves."
+      },
+      {
+        "name": "route",
+        "value": "900ms",
+        "purpose": "Story route flow line draw."
+      },
+      {
+        "name": "scripted",
+        "value": "520-820ms",
+        "purpose": "Scripted moves in site-motion.js; off under reduced motion."
+      },
+      {
+        "name": "scene-follow",
+        "value": "170ms time constant",
+        "purpose": "Scroll-driven Three.js scenes ease toward the reader's position and render only while changing."
+      },
+      {
+        "name": "morph",
+        "value": "1.4s",
+        "purpose": "Watershed terrain change between scenarios."
+      },
+      {
+        "name": "locator",
+        "value": "1.1s",
+        "purpose": "Case locator maps close in once when first seen."
+      },
+      {
+        "name": "sweep",
+        "value": "1.8s",
+        "purpose": "One-time satellite divider demonstration; any input stops it."
+      },
+      {
+        "name": "tube-fill",
+        "value": "900ms, 90ms stagger",
+        "purpose": "Opener sample tubes fill on load."
+      },
+      {
+        "name": "strata",
+        "value": "scroll-linked",
+        "purpose": "Chapter edges settle and labels drop where CSS view timelines are supported."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "420px"
+      },
+      {
+        "name": "sm",
+        "value": "600px"
+      },
+      {
+        "name": "md",
+        "value": "760px"
+      },
+      {
+        "name": "lg",
+        "value": "960px"
+      },
+      {
+        "name": "rail",
+        "value": "1100px"
+      },
+      {
+        "name": "header-compact",
+        "value": "1240px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Ink action button, used for the rain control.",
+      "html": "<button class=\"ds-btn-solid\">Play rain</button>",
+      "css": ":host{--chart:#f4f5f2;--card:#fbfbf9;--ink:#1c1f1b;--muted:#4a4f48;--rule:#cdd1c9;--water:#2e6e72;--water-deep:#1d4c50;--ochre:#c48a3a;--laterite:#a4402a;--umber:#5c3d27;--tailings:#8c8d85;--silt:#b59a6b;--gley:#50685a;--display:Archivo,'Arial Narrow',sans-serif;--read:'Source Serif 4',Georgia,serif;--data:'JetBrains Mono',ui-monospace,monospace;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-btn-solid{min-height:2.75rem;padding:.5rem 1.1rem;color:var(--chart);background:var(--ink);border:0;border-radius:2px;font:700 .92rem/1 var(--display);cursor:pointer;transition:background-color 180ms} .ds-btn-solid:hover{background:#333830} .ds-btn-solid:focus-visible{outline:3px solid var(--ink);outline-offset:3px}"
+    },
+    {
+      "name": "Story Button",
+      "kind": "button",
+      "refersTo": "button-story",
+      "description": "Laterite link-button that jumps from a case to its story.",
+      "html": "<a class=\"ds-btn-story\" href=\"#\">Read the Marcopper story</a>",
+      "css": ":host{--chart:#f4f5f2;--card:#fbfbf9;--ink:#1c1f1b;--muted:#4a4f48;--rule:#cdd1c9;--water:#2e6e72;--water-deep:#1d4c50;--ochre:#c48a3a;--laterite:#a4402a;--umber:#5c3d27;--tailings:#8c8d85;--silt:#b59a6b;--gley:#50685a;--display:Archivo,'Arial Narrow',sans-serif;--read:'Source Serif 4',Georgia,serif;--data:'JetBrains Mono',ui-monospace,monospace;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-btn-story{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1rem;color:var(--chart);background:var(--laterite);border-radius:2px;font:700 .9rem/1 var(--display);text-decoration:none;transition:background-color 180ms} .ds-btn-story:hover{background:#8a3421} .ds-btn-story:focus-visible{outline:3px solid var(--ink);outline-offset:3px}"
+    },
+    {
+      "name": "Outline Toggle",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Ink-bordered stage toggle; pressed fills with the chapter colour.",
+      "html": "<div style=\"display:flex;gap:.5rem\"><button class=\"ds-btn-outline\" aria-pressed=\"false\">Forested slope</button><button class=\"ds-btn-outline\" aria-pressed=\"true\">Open pit</button></div>",
+      "css": ":host{--chart:#f4f5f2;--card:#fbfbf9;--ink:#1c1f1b;--muted:#4a4f48;--rule:#cdd1c9;--water:#2e6e72;--water-deep:#1d4c50;--ochre:#c48a3a;--laterite:#a4402a;--umber:#5c3d27;--tailings:#8c8d85;--silt:#b59a6b;--gley:#50685a;--display:Archivo,'Arial Narrow',sans-serif;--read:'Source Serif 4',Georgia,serif;--data:'JetBrains Mono',ui-monospace,monospace;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-btn-outline{min-height:2.75rem;padding:.45rem .8rem;border:1.5px solid var(--ink);border-radius:2px;background:transparent;color:var(--ink);font:700 .9rem/1.15 var(--display);cursor:pointer;transition:background-color 180ms,color 180ms} .ds-btn-outline:hover{background:#e8eae3} .ds-btn-outline[aria-pressed=\"true\"]{color:var(--chart);background:var(--umber);border-color:var(--umber)} .ds-btn-outline:focus-visible{outline:3px solid var(--ink);outline-offset:3px}"
+    },
+    {
+      "name": "Map Filters",
+      "kind": "chip",
+      "refersTo": "filter-pressed",
+      "description": "Segmented filter tray on the deep-teal map pane; ochre marks the selection.",
+      "html": "<div class=\"ds-filters\"><button aria-pressed=\"true\">All</button><button aria-pressed=\"false\">Luzon</button><button aria-pressed=\"false\">Visayas</button><button aria-pressed=\"false\">Mindanao</button></div>",
+      "css": ":host{--chart:#f4f5f2;--card:#fbfbf9;--ink:#1c1f1b;--muted:#4a4f48;--rule:#cdd1c9;--water:#2e6e72;--water-deep:#1d4c50;--ochre:#c48a3a;--laterite:#a4402a;--umber:#5c3d27;--tailings:#8c8d85;--silt:#b59a6b;--gley:#50685a;--display:Archivo,'Arial Narrow',sans-serif;--read:'Source Serif 4',Georgia,serif;--data:'JetBrains Mono',ui-monospace,monospace;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-filters{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;border-radius:4px;background:#0f3134} .ds-filters button{min-height:2.5rem;padding:.3rem .8rem;border:0;border-radius:2px;background:transparent;color:#dfeae7;font:650 .85rem/1 var(--display);cursor:pointer} .ds-filters button:hover{background:#ffffff14} .ds-filters button[aria-pressed=\"true\"]{color:var(--ink);background:var(--ochre)} .ds-filters button:focus-visible{outline:3px solid var(--chart);outline-offset:3px}"
+    },
+    {
+      "name": "Sample Label",
+      "kind": "custom",
+      "refersTo": "sample-label",
+      "description": "The sample-bottle label that names every chapter: mono place name over an ink rule, dotted-leader data rows.",
+      "html": "<div class=\"ds-field\"><div class=\"ds-sample-label\"><p class=\"ds-sample-id\">Slope</p><dl><div><dt>Cases</dt><dd>All 6 in the atlas</dd></div><div><dt>Records</dt><dd>Courts, studies, satellite</dd></div><div><dt>Span</dt><dd>1990 to 2026</dd></div></dl></div></div>",
+      "css": ":host{--chart:#f4f5f2;--card:#fbfbf9;--ink:#1c1f1b;--muted:#4a4f48;--rule:#cdd1c9;--water:#2e6e72;--water-deep:#1d4c50;--ochre:#c48a3a;--laterite:#a4402a;--umber:#5c3d27;--tailings:#8c8d85;--silt:#b59a6b;--gley:#50685a;--display:Archivo,'Arial Narrow',sans-serif;--read:'Source Serif 4',Georgia,serif;--data:'JetBrains Mono',ui-monospace,monospace;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-field{padding:1.5rem;background:var(--laterite)} .ds-sample-label{width:min(100%,21rem);padding:.75rem 1rem .8rem;color:var(--ink);background:var(--card);border-radius:3px;box-shadow:0 .5rem 1.4rem #1c1f1b2e} .ds-sample-id{margin:0 0 .45rem;padding-bottom:.55rem;border-bottom:2px solid var(--ink);font:750 .78rem/1.2 var(--data);letter-spacing:.07em;text-transform:uppercase} .ds-sample-label dl{margin:0} .ds-sample-label dl div{display:grid;grid-template-columns:4.75rem 1fr;gap:.5rem;padding-block:.2rem;font:500 .78rem/1.45 var(--data);border-bottom:1px dotted #9aa096} .ds-sample-label dl div:last-child{border-bottom:0} .ds-sample-label dt{color:var(--muted);text-transform:uppercase;letter-spacing:.05em} .ds-sample-label dd{margin:0}"
+    },
+    {
+      "name": "Chapter Rail",
+      "kind": "nav",
+      "refersTo": "chapter-rail",
+      "description": "Ink rail of chips sized to chapter length, filled as read, current chip outlined.",
+      "html": "<nav class=\"ds-rail\"><span class=\"ds-rail-end\">Ridge</span><ol><li style=\"--chip:var(--water);--extent:1;--fill:1\"><a href=\"#\"><span class=\"ds-fill\"></span><span class=\"ds-rl\">Opening</span></a></li><li style=\"--chip:var(--gley);--extent:2;--fill:1\"><a href=\"#\"><span class=\"ds-fill\"></span><span class=\"ds-rl\">Mine</span></a></li><li style=\"--chip:var(--ochre);--extent:2;--fill:.6\"><a href=\"#\" class=\"is-current\"><span class=\"ds-fill\"></span><span class=\"ds-rl\">Atlas</span></a></li><li style=\"--chip:var(--laterite);--extent:3;--fill:0\"><a href=\"#\"><span class=\"ds-fill\"></span><span class=\"ds-rl\">Stories</span></a></li><li style=\"--chip:var(--umber);--extent:1.5;--fill:0\"><a href=\"#\"><span class=\"ds-fill\"></span><span class=\"ds-rl\">Watershed</span></a></li></ol><span class=\"ds-rail-end\">Sea</span></nav>",
+      "css": ":host{--chart:#f4f5f2;--card:#fbfbf9;--ink:#1c1f1b;--muted:#4a4f48;--rule:#cdd1c9;--water:#2e6e72;--water-deep:#1d4c50;--ochre:#c48a3a;--laterite:#a4402a;--umber:#5c3d27;--tailings:#8c8d85;--silt:#b59a6b;--gley:#50685a;--display:Archivo,'Arial Narrow',sans-serif;--read:'Source Serif 4',Georgia,serif;--data:'JetBrains Mono',ui-monospace,monospace;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-rail{display:flex;flex-direction:column;gap:.6rem;width:4.75rem;height:26rem;padding:1.1rem 0 1.1rem 1rem;background:var(--ink);color:#c9cdc4} .ds-rail-end{font:600 .68rem/1 var(--data);letter-spacing:.08em;text-transform:uppercase} .ds-rail ol{flex:1;display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none} .ds-rail li{flex:var(--extent,1) 1 0;min-height:1.75rem} .ds-rail a{position:relative;display:flex;height:100%;gap:.55rem;text-decoration:none} .ds-rail a::before{content:'';flex:none;width:.8rem;border-radius:2px;background:color-mix(in oklab,var(--chip) 30%,var(--ink))} .ds-fill{position:absolute;left:0;top:0;width:.8rem;height:calc(var(--fill,0)*100%);border-radius:2px;background:var(--chip)} .ds-rl{writing-mode:vertical-rl;font:600 .68rem/1 var(--data);letter-spacing:.08em;text-transform:uppercase;color:#c3c8bf;transition:color 200ms} .ds-rail a:hover .ds-rl,.ds-rail a.is-current .ds-rl{color:var(--chart)} .ds-rail a.is-current::after{content:'';position:absolute;left:-3px;top:-3px;bottom:-3px;width:calc(.8rem + 6px);border:1.5px solid var(--chart);border-radius:3px} .ds-rail a:focus-visible{outline:3px solid var(--chart);outline-offset:3px}"
+    },
+    {
+      "name": "Header Nav",
+      "kind": "nav",
+      "refersTo": "site-nav",
+      "description": "Condensed nav links with a centre-grown 2px underline on hover and current.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"true\">Atlas</a><a href=\"#\">Stories</a><a href=\"#\">Watershed</a><a href=\"#\">Act</a></nav>",
+      "css": ":host{--chart:#f4f5f2;--card:#fbfbf9;--ink:#1c1f1b;--muted:#4a4f48;--rule:#cdd1c9;--water:#2e6e72;--water-deep:#1d4c50;--ochre:#c48a3a;--laterite:#a4402a;--umber:#5c3d27;--tailings:#8c8d85;--silt:#b59a6b;--gley:#50685a;--display:Archivo,'Arial Narrow',sans-serif;--read:'Source Serif 4',Georgia,serif;--data:'JetBrains Mono',ui-monospace,monospace;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-nav{display:flex;gap:1.25rem;padding:0 1rem;background:var(--chart);border-bottom:1px solid var(--rule);color:var(--ink)} .ds-nav a{display:grid;place-items:center;min-height:2.75rem;padding-inline:.35rem;font:650 .92rem/1 var(--display);text-decoration:none;color:inherit;background-image:linear-gradient(currentColor,currentColor);background-size:0 2px;background-position:50% calc(100% - .55rem);background-repeat:no-repeat;transition:background-size 260ms var(--ease-out)} .ds-nav a:hover,.ds-nav a[aria-current=\"true\"]{background-size:calc(100% - .7rem) 2px} .ds-nav a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}"
+    },
+    {
+      "name": "Case Row",
+      "kind": "card",
+      "refersTo": "case-row",
+      "description": "Index row: mono case number, condensed name, place; ochre wash when selected.",
+      "html": "<div class=\"ds-rows\"><button class=\"ds-case-row\" aria-pressed=\"true\"><span class=\"n\">03</span><span class=\"nm\">Marcopper</span><span class=\"pl\">Marinduque</span></button><button class=\"ds-case-row\" aria-pressed=\"false\"><span class=\"n\">04</span><span class=\"nm\">Manicani Island</span><span class=\"pl\">Eastern Samar</span></button></div>",
+      "css": ":host{--chart:#f4f5f2;--card:#fbfbf9;--ink:#1c1f1b;--muted:#4a4f48;--rule:#cdd1c9;--water:#2e6e72;--water-deep:#1d4c50;--ochre:#c48a3a;--laterite:#a4402a;--umber:#5c3d27;--tailings:#8c8d85;--silt:#b59a6b;--gley:#50685a;--display:Archivo,'Arial Narrow',sans-serif;--read:'Source Serif 4',Georgia,serif;--data:'JetBrains Mono',ui-monospace,monospace;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-rows{background:var(--card);border-top:1.5px solid var(--ink)} .ds-case-row{display:grid;grid-template-columns:2.25rem minmax(0,1fr) auto;gap:.6rem;align-items:center;width:100%;min-height:2.9rem;padding:.35rem .5rem;border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--ink);text-align:left;cursor:pointer;transition:background-color 180ms} .ds-case-row:hover{background:#e8eae3} .ds-case-row[aria-pressed=\"true\"]{background:color-mix(in oklab,var(--ochre) 22%,var(--chart))} .ds-case-row:focus-visible{outline:3px solid var(--ink);outline-offset:-3px} .ds-case-row .n{font:700 .78rem var(--data);font-variant-numeric:tabular-nums;color:#8a5b1c} .ds-case-row .nm{font:750 1rem/1.2 var(--display)} .ds-case-row .pl{font:500 .86rem var(--display);color:var(--muted)}"
+    },
+    {
+      "name": "Data Columns",
+      "kind": "custom",
+      "refersTo": "data-columns",
+      "description": "Ruled three-column figures, value above a mono caption.",
+      "html": "<dl class=\"ds-data\"><div><dt>cases documented</dt><dd>6</dd></div><div><dt>islands covered</dt><dd>3</dd></div><div><dt>years of record</dt><dd>36</dd></div></dl>",
+      "css": ":host{--chart:#f4f5f2;--card:#fbfbf9;--ink:#1c1f1b;--muted:#4a4f48;--rule:#cdd1c9;--water:#2e6e72;--water-deep:#1d4c50;--ochre:#c48a3a;--laterite:#a4402a;--umber:#5c3d27;--tailings:#8c8d85;--silt:#b59a6b;--gley:#50685a;--display:Archivo,'Arial Narrow',sans-serif;--read:'Source Serif 4',Georgia,serif;--data:'JetBrains Mono',ui-monospace,monospace;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-data{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-top:1.5px solid var(--ink);color:var(--ink);background:var(--chart)} .ds-data div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:.3rem;padding:.7rem .75rem 0 0} .ds-data div+div{padding-left:.75rem;border-left:1px solid var(--rule)} .ds-data dd{margin:0;font:820 2rem/1 var(--display);font-stretch:75%;font-variant-numeric:tabular-nums lining-nums} .ds-data dt{font:500 .76rem/1.35 var(--data);color:var(--muted)}"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Descriptive mono tag on a case.",
+      "html": "<div style=\"display:flex;gap:.35rem\"><span class=\"ds-tag\">Copper</span><span class=\"ds-tag\">Tailings</span></div>",
+      "css": ":host{--chart:#f4f5f2;--card:#fbfbf9;--ink:#1c1f1b;--muted:#4a4f48;--rule:#cdd1c9;--water:#2e6e72;--water-deep:#1d4c50;--ochre:#c48a3a;--laterite:#a4402a;--umber:#5c3d27;--tailings:#8c8d85;--silt:#b59a6b;--gley:#50685a;--display:Archivo,'Arial Narrow',sans-serif;--read:'Source Serif 4',Georgia,serif;--data:'JetBrains Mono',ui-monospace,monospace;--ease-out:cubic-bezier(.16,1,.3,1)} .ds-tag{padding:.2rem .5rem;border:1px solid var(--rule);border-radius:2px;background:var(--chart);color:var(--ink);font:500 .76rem/1.4 var(--data)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Field Sample Kit",
+    "overview": "**Creative North Star: \"The Field Sample Kit\"**\n\nThe page is a sampling run from ridge to river. The reader carries a kit: a neutral chart card to read on, a set of Munsell soil and water chips, and labelled sample bottles. Every chapter opens on a full-bleed field of one chip colour, carries a sample-bottle label headed by a place name with mono data lines. Chapters run in descent order, from the ridge to the river mouth. Labels are never numbered or called samples, because nothing on the site was sampled. The water itself clouds as the reader leaves the opener: clear teal mixes toward silt brown with scroll.\n\nDensity is that of a field notebook: condensed caps headings set large and tight, a readable serif for every sentence a reader must understand, and monospace reserved strictly for measurements, dates and sample data. Rules are ink hairlines and dotted leaders, never decorative boxes. Depth is almost absent; paper labels are the only thing allowed to lift off a field.\n\nThis world replaced an earlier dark-forest-green, amber and cream look set in a serif display. The build deliberately reads on a cool neutral white with soil-coloured fields instead.",
+    "keyCharacteristics": [
+      "Neutral chart-card ground with field ink; colour arrives as whole chapter fields, not as accents sprinkled through text.",
+      "Seven chapter chips (water, gley, ochre, laterite, umber, tailings, silt) shared by bands, rail chips, impact swatches and record markers.",
+      "Sample-bottle labels: white card, heavy ink rule under a mono place name, dotted-leader data rows.",
+      "Archivo condensed caps for display, Source Serif 4 for reading, JetBrains Mono only for data.",
+      "Square-ish geometry: 2-4px corners everywhere; the only round forms are the turbidity tubes and photo anchors.",
+      "A chapter rail whose chip heights match each chapter's length and fill as the reader descends."
+    ],
+    "rules": [
+      {
+        "name": "The One Field Per Chapter Rule",
+        "body": "Each chapter owns exactly one chip colour, assigned in page order: water, gley (How a mine works), ochre, laterite, umber, tailings, silt. The band, its rail chip and any swatch belonging to that chapter all use the same chip. A new chapter takes a new soil or water chip; it never reuses one.",
+        "section": "colors"
+      },
+      {
+        "name": "The Band Ink Rule",
+        "body": "Light chips (ochre, tailings, silt) carry ink text; dark chips (water, gley, laterite, umber) carry chart text. Each band declares its `--band` and `--band-ink` pair together.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ochre Means Selected Rule",
+        "body": "On interactive controls, ochre marks the pressed or selected state, nothing else. Other chapter colours may mark a pressed state only inside their own chapter (umber in Watershed).",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Is Measurement Rule",
+        "body": "JetBrains Mono sets only things that are measured, dated, counted or catalogued: label headings, data rows, dates, case numbers, axis ends. Never sentences, never buttons.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every number displayed as data uses tabular lining numerals, and big figures sit in ruled columns with their mono caption below the value.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Lifts, Ground Stays Rule",
+        "body": "Only white paper objects resting on a field or image may cast a shadow, and that shadow is soft and tinted toward deep teal or ink. Panes, cards and buttons on the chart ground are flat and bordered instead.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do open every new chapter on a full-bleed chip field with a sample label carrying 2-3 mono data rows.",
+      "Do pair each chip with its declared band ink (ink on ochre, tailings, silt; chart on water, gley, laterite, umber).",
+      "Do reserve ochre for the selected or pressed state of controls.",
+      "Do set every number that is data in tabular lining figures, with a mono caption under the value.",
+      "Do draw structure with 1px pencil rules and 1.5px ink rules; use dotted leaders inside labels.",
+      "Do keep corners at 2-4px and targets at 2.75rem or taller.",
+      "Do gate every loop and long transition on the motion setting and drop them under reduced motion."
+    ],
+    "donts": [
+      "Don't return to the replaced look: a dark forest-green page with amber accents, cream paper and a serif display face.",
+      "Don't set sentences, buttons or headings in JetBrains Mono.",
+      "Don't put a shadow on anything resting on the chart ground; only paper on a field or photo lifts.",
+      "Don't use a bare uppercase place name or tracked line above a heading as an eyebrow; it belongs inside a label with data rows.",
+      "Don't introduce colour outside the seven chips and the neutrals; a new state takes an existing chip, not a new hue.",
+      "Don't round containers into pills or soft cards; the round-bottomed tubes are the only soft form."
+    ]
+  }
+}

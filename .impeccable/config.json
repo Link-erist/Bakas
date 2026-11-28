@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/index.html"
+        ],
+        "createdAt": "2026-11-28T17:41:37.518Z",
+        "reason": "agent: measured rendered page at 375px, no text within 3px of any non-button border; static false positives"
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "public/index.html"
+        ],
+        "createdAt": "2026-11-28T17:41:37.654Z",
+        "reason": "agent: intentional jagged soil-strata edge on chapter bands, no photographic subject"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "public/index.html"
+        ],
+        "createdAt": "2026-11-28T17:41:37.790Z",
+        "reason": "agent: depicts rain in the no-WebGL watershed fallback"
+      }
+    ]
+  }
+}

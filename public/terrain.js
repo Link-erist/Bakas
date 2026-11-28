@@ -1,8 +1,13 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createGround, createRibbon, gaussian, noise, ramp } from './stage.js';
 
 const pi = Math.PI;
-const gaussian = (value, width) => Math.exp(-((value / width) ** 2));
+const scenarios = {
+  forested: { pit: 0, mud: 0, controls: 0 },
+  disturbed: { pit: 1, mud: 1, controls: 0 },
+  controls: { pit: 1, mud: 0, controls: 1 },
+};
 const streamX = (z) => 2.25 + 0.65 * Math.sin(z * 0.88 - 0.3);
 const sedimentRoute = (t) => [
   -0.68 + (streamX(0.73) + 0.68) * t,
@@ -10,9 +15,8 @@ const sedimentRoute = (t) => [
 ];
 const diversionRoute = (t) => [-0.50 + 1.72 * t, -0.59 + 1.17 * t];
 const pitRadius = (x, z) => Math.hypot((x + 2.25) / 1.92, (z + 0.82) / 1.48);
-const noise = (x, z) => Math.sin(x * 2.68 + z * 0.94) * Math.cos(z * 2.13 - x * 0.83);
 
-function heightAt(x, z, scenario) {
+function heightAt(x, z, mix) {
   const ridge = 2.24 * gaussian(x + 3.6, 2.6) * gaussian(z + 2.15, 2.45);
   const foot = 0.94 * gaussian(x + 2.7, 2.55) * gaussian(z + 0.38, 2.85);
   const bank = 0.61 * gaussian(x - 4.9, 1.75) * gaussian(z + 1.05, 2.8);
@@ -20,118 +24,22 @@ function heightAt(x, z, scenario) {
   let height = 0.31 + ridge + foot + bank + 0.08 * noise(x, z) - 0.16 * valley;
   const p = pitRadius(x, z);
 
-  if (scenario !== 'forested' && p < 1.1) {
+  if (mix.pit > 0 && p < 1.1) {
     const bench = Math.min(1, Math.floor(p * 7) / 7);
     const pit = 0.56 + bench * 1.28 + p * 0.14;
-    height = THREE.MathUtils.lerp(Math.min(height, pit), height, THREE.MathUtils.smoothstep(p, 0.84, 1.1));
+    const dug = THREE.MathUtils.lerp(Math.min(height, pit), height, THREE.MathUtils.smoothstep(p, 0.84, 1.1));
+    height = THREE.MathUtils.lerp(height, dug, mix.pit);
   }
   return height;
 }
 
-function surface(scene, scenario) {
-  const ground = new THREE.PlaneGeometry(12, 8, 120, 80);
-  ground.rotateX(-pi / 2);
-  const positions = ground.attributes.position;
-  const colors = [];
-  const forest = new THREE.Color('#587c53');
-  const bare = new THREE.Color('#b87e55');
-  const floor = new THREE.Color('#a8a46c');
-  const patch = new THREE.Color();
-
-  for (let i = 0; i < positions.count; i++) {
-    const x = positions.getX(i);
-    const z = positions.getZ(i);
-    const height = heightAt(x, z, scenario);
-    positions.setY(i, height);
-    patch.copy(forest).lerp(floor, Math.max(0, 0.77 - height * 0.37));
-    if (scenario !== 'forested' && pitRadius(x, z) < 1.07) patch.copy(bare);
-    patch.multiplyScalar(0.92 + noise(x, z) * 0.10);
-    colors.push(patch.r, patch.g, patch.b);
-  }
-  ground.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-  ground.computeVertexNormals();
-  scene.add(new THREE.Mesh(ground, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true })));
-
-  const edges = [];
-  const perimeter = [
-    (i) => [-6 + 12 * i, -4],
-    (i) => [6, -4 + 8 * i],
-    (i) => [6 - 12 * i, 4],
-    (i) => [-6, 4 - 8 * i],
-  ];
-  for (const side of perimeter) {
-    for (let i = 0; i < 120; i++) {
-      const [ax, az] = side(i / 120);
-      const [bx, bz] = side((i + 1) / 120);
-      const a = [ax, heightAt(ax, az, scenario), az];
-      const b = [bx, heightAt(bx, bz, scenario), bz];
-      const c = [ax, -0.54, az];
-      const d = [bx, -0.54, bz];
-      edges.push(...a, ...c, ...b, ...c, ...d, ...b);
-    }
-  }
-  const sides = new THREE.BufferGeometry();
-  sides.setAttribute('position', new THREE.Float32BufferAttribute(edges, 3));
-  sides.computeVertexNormals();
-  scene.add(new THREE.Mesh(sides, new THREE.MeshStandardMaterial({ color: '#705645', side: THREE.DoubleSide })));
-}
-
-function channel(scene, scenario, points, width, color) {
-  const vertices = [];
-  for (let i = 0; i < points.length - 1; i++) {
-    const [ax, az] = points[i];
-    const [bx, bz] = points[i + 1];
-    const angle = Math.atan2(bz - az, bx - ax);
-    const wx = width * Math.sin(angle);
-    const wz = -width * Math.cos(angle);
-    const vertex = (x, z) => [x, heightAt(x, z, scenario) + 0.045, z];
-    const a = vertex(ax - wx, az - wz);
-    const b = vertex(ax + wx, az + wz);
-    const c = vertex(bx - wx, bz - wz);
-    const d = vertex(bx + wx, bz + wz);
-    vertices.push(...a, ...b, ...c, ...b, ...d, ...c);
-  }
-  const ribbon = new THREE.BufferGeometry();
-  ribbon.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
-  ribbon.computeVertexNormals();
-  scene.add(new THREE.Mesh(ribbon, new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })));
-}
-
-function trees(scene, scenario) {
-  const trees = [];
-  for (let row = 0; row < 13; row++) {
-    for (let col = 0; col < 20; col++) {
-      const x = -5.65 + col * 0.57 + 0.22 * noise(row, col);
-      const z = -3.72 + row * 0.58 + 0.19 * noise(col, row);
-      if (Math.abs(x - streamX(z)) < 0.63 || (x > 2.6 && z > 1.18)) continue;
-      if (scenario !== 'forested' && (pitRadius(x, z) < 1.19 || (x > -0.5 && x < 1.75 && z > -0.45 && z < 1.4))) continue;
-      if (noise(row * 2, col * 1.7) < -0.62) continue;
-      trees.push([x, z]);
-    }
-  }
-  const tops = new THREE.InstancedMesh(new THREE.ConeGeometry(0.17, 0.48, 6), new THREE.MeshStandardMaterial({ flatShading: true }), trees.length);
-  const pose = new THREE.Object3D();
-  const pine = new THREE.Color();
-  trees.forEach(([x, z], i) => {
-    const scale = 0.86 + 0.34 * noise(x * 6, z * 6);
-    pose.scale.setScalar(scale);
-    pose.position.set(x, heightAt(x, z, scenario) + 0.22 * scale, z);
-    pose.rotation.y = i * 2.4;
-    pose.updateMatrix();
-    tops.setMatrixAt(i, pose.matrix);
-    pine.setHSL(0.29 + 0.025 * noise(x * 5, z), 0.29, 0.30 + 0.075 * noise(z, x * 5));
-    tops.setColorAt(i, pine);
-  });
-  scene.add(tops);
-}
-
-function village(scene, scenario) {
+function village(scene) {
   const walls = new THREE.MeshStandardMaterial({ color: '#eace9e' });
   const roofs = new THREE.MeshStandardMaterial({ color: '#9e4936' });
   const wallGeometry = new THREE.BoxGeometry(0.32, 0.25, 0.36);
   const roofGeometry = new THREE.ConeGeometry(0.28, 0.2, 4);
   for (const [x, z] of [[3.92, 2.76], [4.45, 2.4], [4.92, 3.13], [3.54, 3.42]]) {
-    const y = heightAt(x, z, scenario);
+    const y = heightAt(x, z, scenarios.forested);
     const home = new THREE.Mesh(wallGeometry, walls);
     const roof = new THREE.Mesh(roofGeometry, roofs);
     home.position.set(x, y + 0.10, z);
@@ -141,40 +49,74 @@ function village(scene, scenario) {
   }
 }
 
-function buildWatershed(scenario) {
+/* One watershed whose shape is rewritten as the scenario changes, so the change can be watched. */
+function buildWatershed() {
   const scene = new THREE.Group();
-  surface(scene, scenario);
+  const ground = createGround({ width: 12, depth: 8, columns: 120, rows: 80, base: -0.54 });
+  scene.add(ground.group);
+  const forest = new THREE.Color('#587c53');
+  const bare = new THREE.Color('#b87e55');
+  const floor = new THREE.Color('#a8a46c');
+
   const route = Array.from({ length: 121 }, (_, index) => {
     const z = -4 + index / 15;
     return [streamX(z), z];
   });
-  if (scenario === 'disturbed') {
-    channel(scene, scenario, route.slice(0, 72), 0.24, '#6cb4b8');
-    channel(scene, scenario, route.slice(71), 0.24, '#a97950');
-    const sediment = Array.from({ length: 80 }, (_, i) => sedimentRoute(i / 79));
-    channel(scene, scenario, sediment, 0.115, '#a97950');
-  } else {
-    channel(scene, scenario, route, 0.24, '#6cb4b8');
-  }
-  if (scenario === 'controls') {
-    const diversion = Array.from({ length: 40 }, (_, i) => diversionRoute(i / 39));
-    channel(scene, scenario, diversion, 0.08, '#b1be8c');
-    const pond = Array.from({ length: 15 }, (_, i) => [1.22, 0.55 + 0.029 * i]);
-    channel(scene, scenario, pond, 0.25, '#72b3a4');
-  }
-  trees(scene, scenario);
-  village(scene, scenario);
-  return scene;
-}
+  const upstream = createRibbon(route, 0.24, '#6cb4b8', 0.045);
+  const muddy = createRibbon(route.slice(71), 0.245, '#a97950', 0.055);
+  const sediment = createRibbon(Array.from({ length: 80 }, (_, i) => sedimentRoute(i / 79)), 0.115, '#a97950', 0.05);
+  const diversion = createRibbon(Array.from({ length: 40 }, (_, i) => diversionRoute(i / 39)), 0.08, '#b1be8c', 0.05);
+  const pond = createRibbon(Array.from({ length: 15 }, (_, i) => [1.22, 0.55 + 0.029 * i]), 0.25, '#72b3a4', 0.06);
+  const channels = [upstream, muddy, sediment, diversion, pond];
+  scene.add(...channels.map((channel) => channel.mesh));
 
-function disposeGroup(group) {
-  const resources = new Set();
-  group.traverse((object) => {
-    if (object.geometry) resources.add(object.geometry);
-    if (object.material) resources.add(object.material);
-    if (object.isInstancedMesh) object.dispose();
+  const sites = [];
+  for (let row = 0; row < 13; row++) {
+    for (let col = 0; col < 20; col++) {
+      const x = -5.65 + col * 0.57 + 0.22 * noise(row, col);
+      const z = -3.72 + row * 0.58 + 0.19 * noise(col, row);
+      if (Math.abs(x - streamX(z)) < 0.63 || (x > 2.6 && z > 1.18)) continue;
+      if (noise(row * 2, col * 1.7) < -0.62) continue;
+      const cleared = pitRadius(x, z) < 1.19 || (x > -0.5 && x < 1.75 && z > -0.45 && z < 1.4);
+      sites.push([x, z, cleared]);
+    }
+  }
+  const tops = new THREE.InstancedMesh(new THREE.ConeGeometry(0.17, 0.48, 6), new THREE.MeshStandardMaterial({ flatShading: true }), sites.length);
+  tops.frustumCulled = false;
+  const pine = new THREE.Color();
+  sites.forEach(([x, z], i) => {
+    pine.setHSL(0.29 + 0.025 * noise(x * 5, z), 0.29, 0.30 + 0.075 * noise(z, x * 5));
+    tops.setColorAt(i, pine);
   });
-  resources.forEach((resource) => resource.dispose());
+  scene.add(tops);
+  village(scene);
+  const pose = new THREE.Object3D();
+
+  function shape(mix) {
+    const height = (x, z) => heightAt(x, z, mix);
+    ground.update(height, (patch, x, z, y) => {
+      patch.copy(forest).lerp(floor, Math.max(0, 0.77 - y * 0.37));
+      if (pitRadius(x, z) < 1.07) patch.lerp(bare, mix.pit);
+      patch.multiplyScalar(0.92 + noise(x, z) * 0.10);
+    });
+    for (const channel of channels) channel.drape(height);
+    /* Sediment leaves the pit first, then clouds the stream below the confluence. */
+    sediment.reveal(ramp(mix.mud, 0, 0.6));
+    muddy.reveal(ramp(mix.mud, 0.45, 1));
+    diversion.reveal(ramp(mix.controls, 0, 0.7));
+    pond.reveal(ramp(mix.controls, 0.55, 1));
+    sites.forEach(([x, z, cleared], i) => {
+      const felled = cleared ? ramp(mix.pit * 1.5 - (i % 8) * 0.07, 0, 1) : 0;
+      const scale = (0.86 + 0.34 * noise(x * 6, z * 6)) * Math.max(0.0001, 1 - felled);
+      pose.scale.setScalar(scale);
+      pose.position.set(x, height(x, z) + 0.22 * scale, z);
+      pose.rotation.y = i * 2.4;
+      pose.updateMatrix();
+      tops.setMatrixAt(i, pose.matrix);
+    });
+    tops.instanceMatrix.needsUpdate = true;
+  }
+  return { scene, shape };
 }
 
 function weatherLayer(scene) {
@@ -206,7 +148,7 @@ function weatherLayer(scene) {
     runoff.visible = seconds !== null;
     if (seconds === null) return;
     if (currentScenario !== scenario) {
-      ground = drops.map(([x, z]) => heightAt(x, z, scenario));
+      ground = drops.map(([x, z]) => heightAt(x, z, scenarios[scenario]));
       currentScenario = scenario;
     }
     if (raining) {
@@ -226,7 +168,7 @@ function weatherLayer(scene) {
       const z = -3.98 + 7.92 * phase;
       const route = scenario === 'disturbed' ? sedimentRoute : diversionRoute;
       const [px, pz] = i < 36 ? [streamX(z), z] : route(phase);
-      flowPositions.setXYZ(i, px + Math.sin(i * 3) * .046, heightAt(px, pz, scenario) + .085, pz);
+      flowPositions.setXYZ(i, px + Math.sin(i * 3) * .046, heightAt(px, pz, scenarios[scenario]) + .085, pz);
     }
     flowPositions.needsUpdate = true;
   };
@@ -258,8 +200,11 @@ export function mountTerrain(container, initialScenario) {
   const render = () => renderer.render(scene, camera);
   controls.addEventListener('change', render);
 
-  let watershed = buildWatershed(initialScenario);
-  scene.add(watershed);
+  const watershed = buildWatershed();
+  scene.add(watershed.scene);
+  let mix = { ...scenarios[initialScenario] };
+  let morph = 0;
+  watershed.shape(mix);
   const weather = weatherLayer(scene);
   let activeScenario = initialScenario;
   let rainTime = null;
@@ -276,14 +221,21 @@ export function mountTerrain(container, initialScenario) {
   resize();
 
   return {
-    setScenario(scenario) {
-      scene.remove(watershed);
-      disposeGroup(watershed);
-      watershed = buildWatershed(scenario);
-      scene.add(watershed);
+    setScenario(scenario, animate = false) {
+      cancelAnimationFrame(morph);
       activeScenario = scenario;
-      weather(rainTime, activeScenario, raining);
-      render();
+      const from = { ...mix };
+      const to = scenarios[scenario];
+      const start = performance.now();
+      const step = (now) => {
+        const t = animate ? Math.min(1, Math.max(0, (now - start) / 1400)) : 1;
+        for (const key of Object.keys(to)) mix[key] = from[key] + (to[key] - from[key]) * ramp(t, 0, 1);
+        watershed.shape(mix);
+        weather(rainTime, activeScenario, raining);
+        render();
+        if (t < 1) morph = requestAnimationFrame(step);
+      };
+      step(start);
     },
     drawWeather(seconds, active) {
       rainTime = seconds;

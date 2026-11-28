@@ -11,10 +11,13 @@ const dependencies = [
   ['three/build/three.core.js', 'three/build/three.core.js'],
   ['three/examples/jsm/controls/OrbitControls.js', 'three/examples/jsm/controls/OrbitControls.js'],
   ['three/LICENSE', 'three/LICENSE.txt'],
-  ['@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2', 'fraunces-latin-wght-normal.woff2'],
-  ['@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2', 'manrope-latin-wght-normal.woff2'],
-  ['@fontsource-variable/fraunces/LICENSE', 'fraunces-LICENSE.txt'],
-  ['@fontsource-variable/manrope/LICENSE', 'manrope-LICENSE.txt'],
+  ['@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2', 'archivo-latin-wdth-normal.woff2'],
+  ['@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2', 'source-serif-4-latin-opsz-normal.woff2'],
+  ['@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-italic.woff2', 'source-serif-4-latin-opsz-italic.woff2'],
+  ['@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2', 'jetbrains-mono-latin-wght-normal.woff2'],
+  ['@fontsource-variable/archivo/LICENSE', 'archivo-LICENSE.txt'],
+  ['@fontsource-variable/source-serif-4/LICENSE', 'source-serif-4-LICENSE.txt'],
+  ['@fontsource-variable/jetbrains-mono/LICENSE', 'jetbrains-mono-LICENSE.txt'],
 ];
 
 await rm(dist, { recursive: true, force: true });

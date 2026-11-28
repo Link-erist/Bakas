@@ -1,2 +1,15 @@
 node_modules/
 dist/
+
+# Impeccable working files (screenshots, mocks, decision rounds, caches).
+# DESIGN.md, .impeccable/design.json and .impeccable/surfaces/ stay tracked.
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/build/
+.impeccable/hook.cache.json
+.impeccable/config.local.json
+.impeccable/brief-body.md
+
+# Claude Code: personal settings stay local; launch.json (preview server) is shared.
+.claude/settings.local.json

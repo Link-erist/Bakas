@@ -4,9 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore six Philippine mountain and upland mining cases and learn how impacts can travel from slopes to rivers and communities.">
-  <meta name="theme-color" content="#102721">
+  <meta name="theme-color" content="#2e6e72">
   <title>Bakas | Philippine Mining Atlas</title>
   <link rel="icon" href="./assets/bakas.svg" type="image/svg+xml">
+  <link rel="preload" href="./vendor/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./vendor/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <script type="importmap">
     {"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}
@@ -14,7 +16,7 @@
   <script type="module" src="./atlas.js"></script>
   <script type="module" src="./watershed.js"></script>
   <script type="module" src="./site-motion.js"></script>
-  <link rel="stylesheet" href="./atlas-experience.css">
+  <script type="module" src="./scenes.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -26,101 +28,227 @@
       document.getElementById('local-preview-notice').hidden = false;
     }
   </script>
-  <header class="site-header" id="top">
+
+  <div class="rail" aria-hidden="true">
+    <span class="rail-end">Ridge</span>
+    <ol class="rail-chips">
+      <li><a href="#top" tabindex="-1" data-chapter="top" style="--chip: var(--water)"><span class="chip-fill"></span><span class="rail-label">Opening</span></a></li>
+      <li><a href="#cycle" tabindex="-1" data-chapter="cycle" style="--chip: var(--gley)"><span class="chip-fill"></span><span class="rail-label">Mine</span></a></li>
+      <li><a href="#atlas" tabindex="-1" data-chapter="atlas" style="--chip: var(--ochre)"><span class="chip-fill"></span><span class="rail-label">Atlas</span></a></li>
+      <li><a href="#stories" tabindex="-1" data-chapter="stories" style="--chip: var(--laterite)"><span class="chip-fill"></span><span class="rail-label">Stories</span></a></li>
+      <li><a href="#watershed" tabindex="-1" data-chapter="watershed" style="--chip: var(--umber)"><span class="chip-fill"></span><span class="rail-label">Watershed</span></a></li>
+      <li><a href="#impacts" tabindex="-1" data-chapter="impacts" style="--chip: var(--tailings)"><span class="chip-fill"></span><span class="rail-label">Look for</span></a></li>
+      <li><a href="#act" tabindex="-1" data-chapter="act" style="--chip: var(--silt)"><span class="chip-fill"></span><span class="rail-label">Act</span></a></li>
+    </ol>
+    <span class="rail-end">Sea</span>
+  </div>
+
+  <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#top"><img src="./assets/bakas.svg" alt="" width="38" height="38"><span>Bakas<small>Philippine Mining Atlas</small></span></a>
+      <a class="brand" href="#top"><img src="./assets/bakas.svg" alt="" width="34" height="34"><span>Bakas<small>Philippine Mining Atlas</small></span></a>
       <nav aria-label="Main navigation">
-        <a href="#atlas">The atlas</a>
-        <a href="#stories">Case stories</a>
-        <a href="#watershed">3D watershed</a>
-        <a href="#act">Take action</a>
+        <a href="#cycle" data-chapter-link="cycle">How it works</a>
+        <a href="#atlas" data-chapter-link="atlas">Atlas</a>
+        <a href="#stories" data-chapter-link="stories">Stories</a>
+        <a href="#watershed" data-chapter-link="watershed">Watershed</a>
+        <a href="#impacts" data-chapter-link="impacts">What to look for</a>
+        <a href="#act" data-chapter-link="act">Take action</a>
       </nav>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <section id="atlas" class="atlas-section" aria-labelledby="atlas-title">
-      <div class="wrap">
-        <div class="atlas-grid">
-          <div class="atlas-lead">
-            <h1 id="atlas-title"><span data-reveal>What mining</span><br><span data-reveal>leaves behind</span></h1>
-            <p data-reveal>Six cases across the Philippine uplands. Pick a place to see what happened and where the evidence leads.</p>
+    <section id="top" class="opener" data-chapter aria-labelledby="opener-title">
+      <div class="opener-inner">
+        <div class="sample-label opener-label">
+          <p class="sample-id">Read this first</p>
+          <dl>
+            <div><dt>Site</dt><dd>Philippine uplands</dd></div>
+            <div><dt>Cases</dt><dd>6 · Luzon, Visayas, Mindanao</dd></div>
+            <div><dt>Records</dt><dd>Reviewed November 2026</dd></div>
+          </dl>
+        </div>
+        <figure class="turbidity" aria-labelledby="turbidity-caption">
+          <div class="tubes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <figcaption id="turbidity-caption"><span>Clear</span><span>Ridge to river</span><span>Silt</span></figcaption>
+        </figure>
+        <h1 id="opener-title"><span data-reveal>What mining</span> <span data-reveal>leaves behind</span></h1>
+        <p class="opener-lede" data-reveal>Six cases across the Philippine uplands. Follow the trace from an exposed slope to the river and the people downstream, with the public records that show it.</p>
+        <a class="opener-cue" href="#cycle"><span aria-hidden="true"></span>Start at the ridge</a>
+        <dl class="opener-figures">
+          <div><dt>Cases in the atlas</dt><dd>6</dd></div>
+          <div><dt>Marcopper tailings spill</dt><dd>1996</dd></div>
+          <div><dt>Landslides mapped around Itogon</dt><dd>1,101</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="cycle" class="chapter" data-chapter aria-labelledby="cycle-title">
+      <header class="chapter-band" style="--band: var(--gley); --band-ink: var(--chart); --above: var(--water)">
+        <div class="wrap band-grid">
+          <div class="sample-label band-label"><p class="sample-id">Ridge</p><dl><div><dt>Stages</dt><dd>5, exploration to closure</dd></div><div><dt>Model</dt><dd>Illustrative, no real site</dd></div><div><dt>Law</dt><dd>Republic Act 7942</dd></div></dl></div>
+          <h2 id="cycle-title">How a mine works</h2>
+          <p class="band-intro">A mine changes a hillside in stages, often over decades. Scroll to follow one cut through the ground, from the first drill hole to closure.</p>
+        </div>
+      </header>
+      <div class="wrap cycle">
+        <div class="cycle-view">
+          <div class="cycle-canvas" role="img" aria-label="Cutaway 3D model of a hillside that changes with each mining stage"></div>
+          <p class="cycle-status" id="cycle-status">Five stages, exploration to closure</p>
+          <ul class="cycle-key" aria-label="Model key"><li><span style="--key: #e0a64e"></span>Ore</li><li><span style="--key: #f4f5f2"></span>Project boundary</li><li><span style="--key: #b59a6b"></span>Tailings</li><li><span style="--key: #4f9094"></span>Pit lake</li><li><span style="--key: #9c4a34"></span>Homes</li></ul>
+        </div>
+        <ol class="cycle-steps">
+          <li data-stage="Exploration">
+            <p class="cycle-stage">Exploration</p>
+            <h3>Look before digging</h3>
+            <p>Geologists map the ground and drill into it to learn how much ore is there. Under the Mining Act, an exploration permit lasts two years and is subject to review and renewal.</p>
+            <p class="look-for"><b>Look for</b> the permit holder, its dates, and the work program.</p>
+            <a href="https://lawphil.net/statutes/repacts/ra1995/ra_7942_1995.html" target="_blank" rel="noopener">Mining Act, Section 21</a>
+          </li>
+          <li data-stage="Study and permits">
+            <p class="cycle-stage">Study and permits</p>
+            <h3>Decide whether it can proceed</h3>
+            <p>The company studies whether a mine is feasible. Work beyond exploration needs an Environmental Compliance Certificate based on an impact assessment. Ancestral land cannot be opened to mining without the prior consent of the Indigenous community concerned.</p>
+            <p class="look-for"><b>Look for</b> the impact assessment, the certificate conditions, and the consent record.</p>
+            <a href="https://lawphil.net/statutes/repacts/ra1995/ra_7942_1995.html" target="_blank" rel="noopener">Mining Act, Sections 16, 24 and 70</a>
+          </li>
+          <li data-stage="Extraction">
+            <p class="cycle-stage">Extraction</p>
+            <h3>Remove soil and rock</h3>
+            <p>In an open-pit mine, forest and soil are cleared, rock is cut in steps called benches, and waste rock is piled nearby. Some mines work underground instead. A mineral agreement runs for up to 25 years and can be renewed.</p>
+            <p class="look-for"><b>Look for</b> the approved clearing area and the environmental program covering slopes and watersheds.</p>
+            <a href="https://lawphil.net/statutes/repacts/ra1995/ra_7942_1995.html" target="_blank" rel="noopener">Mining Act, Sections 32 and 69</a>
+          </li>
+          <li data-stage="Processing and waste">
+            <p class="cycle-stage">Processing and waste</p>
+            <h3>Separate the metal</h3>
+            <p>A plant crushes ore and separates the valuable minerals. The fine waste left over, called tailings, is usually stored in a pond or dam that has to stay stable for a very long time. Some ores are shipped out without this step.</p>
+            <p class="look-for"><b>Look for</b> where tailings are stored, who inspects the structure, and the emergency plan.</p>
+            <a href="https://www.epa.gov/sites/default/files/2014-04/documents/miningvol1.pdf" target="_blank" rel="noopener">Technical guide to mining impacts</a>
+          </li>
+          <li data-stage="Rehabilitation and closure">
+            <p class="cycle-stage">Rehabilitation and closure</p>
+            <h3>Repair what was disturbed</h3>
+            <p>The law requires mined-out, tailings-covered and disturbed land to be rehabilitated, backed by a trust fund. A closed pit may fill with water, and new plant cover takes years and may differ from what stood there before.</p>
+            <p class="look-for"><b>Look for</b> the rehabilitation plan, the money set aside, and who monitors the site afterward.</p>
+            <a href="https://lawphil.net/statutes/repacts/ra1995/ra_7942_1995.html" target="_blank" rel="noopener">Mining Act, Section 71</a>
+          </li>
+        </ol>
+      </div>
+      <div class="wrap rules" data-story>
+        <div class="rules-intro">
+          <h3>The rules over time</h3>
+          <p>Policy has tightened and loosened. Check which rules applied on the date a permit or event happened.</p>
+        </div>
+        <ol class="timeline" aria-label="Philippine mining policy timeline">
+            <li data-step><time datetime="1995-03-03">3 March 1995</time><h4>The Philippine Mining Act is approved</h4><p>Republic Act 7942 sets the permits, agreements, environmental duties and community consent rules that still frame mining. <a href="https://lawphil.net/statutes/repacts/ra1995/ra_7942_1995.html" target="_blank" rel="noopener">Read the Act</a></p></li>
+            <li data-step><time datetime="1996-03-24">24 March 1996</time><h4>The Marcopper tailings spill</h4><p>A drainage tunnel plug failed in Marinduque, sending tailings into the Makulapnit and Boac river system. <a href="https://pubs.usgs.gov/of/2000/ofr-00-0397/ofr-00-0397.pdf" target="_blank" rel="noopener">USGS field report</a></p></li>
+            <li data-step><time datetime="2012-07-06">6 July 2012</time><h4>New mineral agreements are put on hold</h4><p>Executive Order 79 stopped new mineral agreements until a law on revenue sharing took effect. Exploration permits could still be issued. <a href="https://lawphil.net/executive/execord/eo2012/eo_79_2012.html" target="_blank" rel="noopener">Executive Order 79</a></p></li>
+            <li data-step><time datetime="2017-02-02">2 February 2017</time><h4>DENR orders mine closures</h4><p>The environment secretary ordered 23 mines closed and five suspended after an audit. Companies appealed, and a 2021 report found the orders were not implemented after a review ordered by Malacañang. <a href="https://pcij.org/article/4465/philippine-mines-continue-unhampered-4-years-after-ginas-shutdown-order" target="_blank" rel="noopener">PCIJ follow-up</a></p></li>
+            <li data-step><time datetime="2021-04-14">14 April 2021</time><h4>The hold on new agreements is lifted</h4><p>Executive Order 130 allowed the government to enter new mineral agreements again. <a href="https://lawphil.net/executive/execord/eo2021/eo_130_2021.html" target="_blank" rel="noopener">Executive Order 130</a></p></li>
+            <li data-step><time datetime="2021-12">December 2021</time><h4>The national open-pit ban is lifted</h4><p>DENR reversed its 2017 ban on open-pit mining for copper, gold, silver and complex ores. <a href="https://www.philstar.com/business/2021/12/29/2150582/miners-welcome-lifting-ban-open-pit-method" target="_blank" rel="noopener">News report</a></p></li>
+            <li data-step><time datetime="2025-09-05">5 September 2025</time><h4>Large metal mines get new tax rules</h4><p>Republic Act 12253 added royalty and windfall profit tiers and disclosure rules for large-scale metallic mining. <a href="https://lawphil.net/statutes/repacts/ra2025/ra_12253_2025.html" target="_blank" rel="noopener">Republic Act 12253</a></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="atlas" class="chapter" data-chapter aria-labelledby="atlas-title">
+      <header class="chapter-band" style="--band: var(--ochre); --band-ink: var(--ink); --above: var(--chart)">
+        <div class="wrap band-grid">
+          <div class="sample-label band-label"><p class="sample-id">Upland</p><dl><div><dt>Site</dt><dd>Philippine archipelago</dd></div><div><dt>Cases</dt><dd>6, approximate locations</dd></div><div><dt>Shows</dt><dd>What each record documents</dd></div></dl></div>
+          <h2 id="atlas-title">The atlas</h2>
+          <p class="band-intro">Pick a place to see what happened and where the evidence leads. The atlas does not rank mines or show permit boundaries.</p>
+        </div>
+      </header>
+      <div class="wrap atlas-grid">
+        <div class="map-pane">
+          <div class="map-heading">
+            <div><strong>Philippines</strong><span id="map-count" aria-live="polite">6 cases</span></div>
             <div class="filters" role="group" aria-label="Filter cases by island group">
-              <button type="button" data-region="all" aria-pressed="true">All cases</button>
+              <button type="button" data-region="all" aria-pressed="true">All</button>
               <button type="button" data-region="Luzon" aria-pressed="false">Luzon</button>
               <button type="button" data-region="Visayas" aria-pressed="false">Visayas</button>
               <button type="button" data-region="Mindanao" aria-pressed="false">Mindanao</button>
             </div>
           </div>
-        <div class="map-pane">
-          <div class="map-heading">
-            <div><strong>Philippines</strong><span id="map-count" aria-live="polite">6 cases</span></div>
-            <button type="button" id="reset-map" class="map-reset" aria-disabled="true">Reset view</button>
-          </div>
           <div class="map-frame" role="group" aria-label="Philippines map and case markers">
             <div class="map-world">
               <svg class="map-art" viewBox="0 0 570 655" aria-hidden="true">
                 <defs>
-                  <pattern id="graticule" width="68" height="70" x="13" y="10" patternUnits="userSpaceOnUse"><path d="M 68 0 H 0 V 70" fill="none" stroke="#abccbe" stroke-opacity=".23"></path></pattern>
+                  <pattern id="graticule" width="68" height="70" x="13" y="10" patternUnits="userSpaceOnUse"><path d="M 68 0 H 0 V 70" fill="none" stroke="#cfe5e2" stroke-opacity=".22"></path></pattern>
                   <clipPath id="land-clip" clipPathUnits="userSpaceOnUse"><use href="#coastline"></use></clipPath>
                 </defs>
-              <rect width="570" height="655" fill="url(#graticule)"></rect>
-              <path id="coastline" fill-rule="evenodd"></path>
-              <image href="./assets/philippines-relief.webp" width="570" height="655" clip-path="url(#land-clip)" preserveAspectRatio="none" class="map-relief"></image>
-              <g class="map-labels">
-                <text x="325" y="153" data-map-region="Luzon">LUZON</text>
-                <text x="461" y="359" data-map-region="Visayas">VISAYAS</text>
-                <text x="412" y="588" data-map-region="Mindanao">MINDANAO</text>
-                <text class="water-label" x="96" y="304"><tspan x="96">West Philippine</tspan><tspan x="96" dy="25">Sea</tspan></text>
-                <text class="water-label" x="501" y="245"><tspan x="501">Philippine</tspan><tspan x="501" dy="25">Sea</tspan></text>
-                <text class="water-label" x="145" y="540">Sulu Sea</text>
-              </g>
+                <rect width="570" height="655" fill="url(#graticule)"></rect>
+                <path id="coastline" fill-rule="evenodd"></path>
+                <image href="./assets/philippines-relief.webp" width="570" height="655" clip-path="url(#land-clip)" preserveAspectRatio="none" class="map-relief"></image>
+                <g class="map-labels">
+                  <text x="325" y="153" data-map-region="Luzon">LUZON</text>
+                  <text x="461" y="359" data-map-region="Visayas">VISAYAS</text>
+                  <text x="412" y="588" data-map-region="Mindanao">MINDANAO</text>
+                  <text class="water-label" x="96" y="304"><tspan x="96">West Philippine</tspan><tspan x="96" dy="25">Sea</tspan></text>
+                  <text class="water-label" x="501" y="245"><tspan x="501">Philippine</tspan><tspan x="501" dy="25">Sea</tspan></text>
+                  <text class="water-label" x="145" y="540">Sulu Sea</text>
+                </g>
               </svg>
               <div id="map-markers"></div>
             </div>
-            <div class="map-sweep" aria-hidden="true"></div>
-            <div class="map-north" aria-hidden="true"><svg viewBox="0 0 24 30" width="20" height="25" fill="none"><path d="m12 2 8 22-8-5-8 5L12 2Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v17l-8 5L12 2Z" fill="currentColor"/></svg><span>N</span></div>
+            <div class="map-north" aria-hidden="true"><svg viewBox="0 0 24 30" width="18" height="23" fill="none"><path d="m12 2 8 22-8-5-8 5L12 2Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v17l-8 5L12 2Z" fill="currentColor"/></svg><span>N</span></div>
             <div class="map-selection" id="map-selection" aria-hidden="true" hidden>
               <strong id="map-selection-name"></strong><span id="map-selection-place"></span>
             </div>
             <div id="map-status" class="map-status" role="status" hidden></div>
           </div>
-          <div class="map-foot"><span>Approximate locations</span><a class="jump-to-case" href="#case-detail">View selected case</a><a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener">Natural Earth</a></div>
+          <div class="map-foot">
+            <span>Approximate locations</span>
+            <button type="button" id="reset-map" class="map-reset" aria-disabled="true">Reset view</button>
+            <a class="jump-to-case" href="#case-detail">View selected case</a>
+            <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener">Natural Earth</a>
+          </div>
         </div>
+        <div class="case-column">
           <div class="case-pane">
             <div id="case-detail" aria-live="polite" aria-atomic="true"></div>
           </div>
+          <div class="case-index">
+            <h3>All six cases</h3>
+            <div id="case-list"></div>
+          </div>
         </div>
-        <div class="case-index">
-          <h2>Case list</h2>
-          <div id="case-list"></div>
-        </div>
-        <p class="atlas-note">Six selected cases. The atlas does not rank mines or show permit boundaries.</p>
         <noscript><p>Turn on JavaScript to use the map and read the case profiles. The case stories and impact guide are available below.</p></noscript>
       </div>
     </section>
 
-    <section id="stories" class="stories-section" aria-labelledby="stories-title">
-      <div class="wrap">
-        <div class="section-head story-intro">
+    <section id="stories" class="chapter" data-chapter aria-labelledby="stories-title">
+      <header class="chapter-band" style="--band: var(--laterite); --band-ink: var(--chart); --above: var(--chart)">
+        <div class="wrap band-grid">
+          <div class="sample-label band-label"><p class="sample-id">Slope</p><dl><div><dt>Cases</dt><dd>All 6 in the atlas</dd></div><div><dt>Records</dt><dd>Courts, studies, satellite</dd></div><div><dt>Span</dt><dd>1990 to 2026</dd></div></dl></div>
           <h2 id="stories-title">What the record shows</h2>
-          <p>Follow a tailings spill in Marinduque, a rainfall-triggered landslide in Benguet, and changes captured by satellite on Dinagat Island.</p>
+          <p class="band-intro">Follow six places: a spill, a landslide, a satellite view, a renewed agreement, an island dispute and a mine not yet built.</p>
         </div>
+      </header>
 
+      <div class="wrap stories">
         <article class="story" id="marcopper-story" data-story aria-labelledby="marcopper-title">
           <div class="story-media">
             <figure>
-              <img src="./assets/marcopper-tapian.webp" alt="The Tapian pit lake with tailings deposits marked near the shore." width="1100" height="420" loading="lazy">
+              <div class="annotated"><img src="./assets/marcopper-tapian.webp" alt="The Tapian pit lake with tailings deposits marked near the shore." width="1100" height="420" loading="lazy"><div class="leaders" aria-hidden="true"><svg viewBox="0 0 1100 420" preserveAspectRatio="none"><line x1="1000" y1="140" x2="960" y2="280"/></svg><span class="callout end" style="left:90.9%;top:33.3%">Pit lake</span><span class="anchor" style="left:87.3%;top:66.7%"></span></div></div>
               <figcaption>Tapian pit lake, Marinduque, May 2000. <a href="https://pubs.usgs.gov/of/2000/ofr-00-0397/ofr-00-0397.pdf" target="_blank" rel="noopener">USGS field report</a></figcaption>
             </figure>
-            <div class="story-route" aria-hidden="true">
-              <svg viewBox="0 0 540 52" preserveAspectRatio="none"><path class="route-base" d="M8 15C112 16 121 38 268 30S432 20 532 42"/><path class="route-flow" pathLength="1" d="M8 15C112 16 121 38 268 30S432 20 532 42"/></svg>
-              <div><span>Tapian pit</span><span>Makulapnit</span><span>Boac River</span></div>
+            <div class="story-route spill">
+              <div class="spill-canvas" role="img" aria-label="Schematic 3D valley: tailings stored in the pit, released down the river in 1996, then left along the channel"></div>
+              <svg aria-hidden="true" viewBox="0 0 540 52" preserveAspectRatio="none"><path class="route-base" d="M8 15C112 16 121 38 268 30S432 20 532 42"/><path class="route-flow" pathLength="1" d="M8 15C112 16 121 38 268 30S432 20 532 42"/></svg>
+              <div aria-hidden="true"><span>Tapian pit</span><span>Makulapnit</span><span>Boac River</span></div>
+              <p class="spill-note">Schematic, not to scale. It follows the timeline as you scroll.</p>
             </div>
+            <dl class="sample-data">
+              <div><dt>Tailings released</dt><dd>1.5–3 M m³</dd></div>
+              <div><dt>Plug failed</dt><dd>24 Mar 1996</dd></div>
+              <div><dt>USGS visit</dt><dd>May 2000</dd></div>
+            </dl>
           </div>
           <div class="story-copy">
-            <p class="story-place">Marinduque · Copper</p>
             <h3 id="marcopper-title">A spill travelled downriver</h3>
+            <p class="story-place">Marinduque · Copper</p>
             <p>Waste stored in a former open pit found a route out of the mine and into the river system.</p>
             <ol class="timeline" aria-label="Marcopper timeline">
               <li data-step><time datetime="1990">1990</time><h4>The pit became a waste storage site</h4><p>Tailings from the mill were piped into the former Tapian open pit. A plugged drainage tunnel once carried water from the pit into the Makulapnit River.</p></li>
@@ -134,23 +262,28 @@
         <article class="story story-reverse" id="itogon-story" data-story aria-labelledby="itogon-title">
           <div class="story-media">
             <div class="image-pair">
-            <figure>
-              <img src="./assets/itogon-ucab.webp" alt="The exposed upper slope cuts across a road near homes in Ucab, Itogon." width="578" height="434" loading="lazy">
-              <figcaption>Where the slope began to fail. <a href="https://nhess.copernicus.org/articles/21/1531/2021/#Ch1.F5" target="_blank" rel="noopener">Abancó and colleagues, CC BY 4.0</a></figcaption>
-            </figure>
-            <figure>
-              <img src="./assets/itogon-runout.webp" alt="Loose rock and earth fill the valley below the failed slope in Ucab." width="578" height="434" loading="lazy">
-              <figcaption>Looking downhill from the road along the debris path. <a href="https://nhess.copernicus.org/articles/21/1531/2021/#Ch1.F5" target="_blank" rel="noopener">Abancó and colleagues, CC BY 4.0</a></figcaption>
-            </figure>
+              <figure>
+                <div class="annotated"><img src="./assets/itogon-ucab.webp" alt="The exposed upper slope cuts across a road near homes in Ucab, Itogon." width="578" height="434" loading="lazy"><div class="leaders" aria-hidden="true"><svg viewBox="0 0 578 434" preserveAspectRatio="none"><line x1="380" y1="70" x2="420" y2="130"/><line x1="95" y1="135" x2="205" y2="192"/></svg><span class="callout end" style="left:65.7%;top:16.1%">Exposed slope</span><span class="anchor" style="left:72.7%;top:30.0%"></span><span class="callout start" style="left:16.4%;top:31.1%">Homes</span><span class="anchor" style="left:35.5%;top:44.2%"></span></div></div>
+                <figcaption>Where the slope began to fail. <a href="https://nhess.copernicus.org/articles/21/1531/2021/#Ch1.F5" target="_blank" rel="noopener">Abancó and colleagues, CC BY 4.0</a></figcaption>
+              </figure>
+              <figure>
+                <div class="annotated"><img src="./assets/itogon-runout.webp" alt="Loose rock and earth fill the valley below the failed slope in Ucab." width="578" height="434" loading="lazy"><div class="leaders" aria-hidden="true"><svg viewBox="0 0 578 434" preserveAspectRatio="none"><line x1="110" y1="205" x2="245" y2="262"/><line x1="420" y1="330" x2="320" y2="385"/></svg><span class="callout start" style="left:19.0%;top:47.2%">Debris path</span><span class="anchor" style="left:42.4%;top:60.4%"></span><span class="callout end" style="left:72.7%;top:76.0%">Loose rock</span><span class="anchor" style="left:55.4%;top:88.7%"></span></div></div>
+                <figcaption>Looking downhill from the road along the debris path. <a href="https://nhess.copernicus.org/articles/21/1531/2021/#Ch1.F5" target="_blank" rel="noopener">Abancó and colleagues, CC BY 4.0</a></figcaption>
+              </figure>
             </div>
             <div class="story-route" aria-hidden="true">
               <svg viewBox="0 0 540 52" preserveAspectRatio="none"><path class="route-base" d="M8 9C115 7 172 10 268 21S426 47 532 42"/><path class="route-flow" pathLength="1" d="M8 9C115 7 172 10 268 21S426 47 532 42"/></svg>
               <div><span>Typhoon rain</span><span>Steep slope</span><span>Exposed settlement</span></div>
             </div>
+            <dl class="sample-data">
+              <div><dt>Landslides mapped</dt><dd>1,101</dd></div>
+              <div><dt>Ucab slide</dt><dd>15 Sep 2018</dd></div>
+              <div><dt>Study published</dt><dd>2021</dd></div>
+            </dl>
           </div>
           <div class="story-copy">
-            <p class="story-place">Benguet · Gold mining district</p>
             <h3 id="itogon-title">A typhoon exposed a slope hazard</h3>
+            <p class="story-place">Benguet · Gold mining district</p>
             <p>Understanding this case requires looking at the storm, the terrain, and where people were staying.</p>
             <ol class="timeline" aria-label="Itogon timeline">
               <li data-step><time datetime="2018-09">September 2018</time><h4>Ompong brought heavy rain</h4><p>Typhoon Ompong, internationally named Mangkhut, passed over northern Luzon and triggered landslides around Itogon.</p></li>
@@ -162,27 +295,29 @@
         </article>
 
         <article class="story story-satellite" id="dinagat-story" data-story aria-labelledby="dinagat-title">
-          <header class="section-head satellite-intro">
+          <div class="satellite-intro">
             <div>
               <h3 id="dinagat-title">A nickel landscape from orbit</h3>
-              <p>Cagdianao, Dinagat Islands · Nickel laterite</p>
+              <p class="story-place">Cagdianao, Dinagat Islands · Nickel laterite</p>
             </div>
-            <p>Two Sentinel-2 passes show the same area around Valencia, seven years apart. Use the coastline and headland to line up the scenes and compare exposed ground and road patterns.</p>
-          </header>
-          <div class="image-pair satellite-pair">
-            <figure>
-              <img src="./assets/dinagat-early.webp" alt="Sentinel-2 image from 2018 showing an orange-brown exposed area on the headland, with greener terrain along the southern coast." width="905" height="771" loading="lazy">
-              <figcaption><time datetime="2018-05-07">7 May 2018</time>Earlier satellite view</figcaption>
-            </figure>
-            <figure>
+            <p>Two Sentinel-2 passes show the same area around Valencia, seven years apart. Drag the divider to compare exposed ground and road patterns. The coastline and headland line up between scenes.</p>
+          </div>
+          <div class="compare" style="--pos: 50%">
+            <figure class="compare-late">
               <img src="./assets/dinagat-late.webp" alt="Sentinel-2 image from 2025 showing more visible orange-brown patches and tracks south of the same headland." width="905" height="771" loading="lazy">
-              <figcaption><time datetime="2025-05-10">10 May 2025</time>Later satellite view</figcaption>
+              <figcaption><time datetime="2025-05-10">10 May 2025</time>Later view</figcaption>
             </figure>
+            <figure class="compare-early">
+              <img src="./assets/dinagat-early.webp" alt="Sentinel-2 image from 2018 showing an orange-brown exposed area on the headland, with greener terrain along the southern coast." width="905" height="771" loading="lazy">
+              <figcaption><time datetime="2018-05-07">7 May 2018</time>Earlier view</figcaption>
+            </figure>
+            <span class="compare-handle" aria-hidden="true"></span>
+            <label class="compare-control"><span class="visually-hidden">Share of the 2018 image shown</span><input type="range" min="0" max="100" value="50" step="1"></label>
           </div>
           <p class="image-credit">Same extent and scale. Contains modified Copernicus Sentinel data (2018, 2025). <a href="https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_51PYM_20180507_0_L2A" target="_blank" rel="noopener">2018 scene record</a> · <a href="https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_51PYM_20250510_0_L2A" target="_blank" rel="noopener">2025 scene record</a></p>
           <div class="satellite-notes">
             <div>
-              <h4 data-reveal>Read the images with the records</h4>
+              <h4>Read the images with the records</h4>
               <p>The headland already has exposed ground in 2018. In the later view, bare-looking patches and tracks are more visible farther south. Compare dated site records and permit boundaries before linking a patch to an operator. Use field measurements to check water quality.</p>
               <a class="evidence-link" href="https://resourcecontracts.org/contract/ocds-591adf-6822686270" target="_blank" rel="noopener">Read the Valencia mining agreement</a>
             </div>
@@ -193,14 +328,85 @@
             </ol>
           </div>
         </article>
+
+        <article class="story" id="didipio-story" data-story aria-labelledby="didipio-title">
+          <div class="story-media">
+            <figure class="locator" data-site="didipio"><figcaption>Approximate location. Natural Earth coastline and relief.</figcaption></figure>
+            <dl class="sample-data">
+              <div><dt>Agreement signed</dt><dd>1994</dd></div><div><dt>Commercial production</dt><dd>2013</dd></div><div><dt>Underground since</dt><dd>2018</dd></div>
+            </dl>
+          </div>
+          <div class="story-copy">
+            <h3 id="didipio-title">A permit ran out, then was renewed</h3>
+            <p class="story-place">Nueva Vizcaya and Quirino · Gold and copper</p>
+            <p>Didipio shows why the dates of an agreement matter, and how a mine’s method can change and why neighbours may object over its life.</p>
+            <ol class="timeline" aria-label="Nueva Vizcaya and Quirino timeline">
+              <li data-step><time datetime="1994-06-20">20 June 1994</time><h4>The government signs the agreement</h4><p>A Financial or Technical Assistance Agreement was signed with Arimco Mining. It was later assigned to OceanaGold. <a href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/70436" target="_blank" rel="noopener">Supreme Court record</a></p></li>
+              <li data-step><time datetime="2013">2013 to 2018</time><h4>From open pit to underground</h4><p>The operator reports commercial production from 2013 and a shift to underground mining in 2018. <a href="https://oceanagold.com/operations/didipio" target="_blank" rel="noopener">Operator’s profile</a></p></li>
+              <li data-step><time datetime="2019-06-20">20 June 2019</time><h4>The first term expires</h4><p>The initial 25-year term ended. A renewal application had been filed a year earlier. <a href="https://www.manilatimes.net/2021/07/15/news/regions/oceanagold-announces-didipio-ftaa-renewal/1806994" target="_blank" rel="noopener">Manila Times report</a></p></li>
+              <li data-step><time datetime="2021-01">January 2021</time><h4>Local opposition to renewal</h4><p>The Nagtipunan municipal government and the Bugkalot-Ilongot tribe opposed renewal, citing rights over ancestral domain. <a href="https://www.manilatimes.net/2021/01/08/news/regions/no-renewal-for-didipio-mines-bugkalots/824542" target="_blank" rel="noopener">Manila Times report</a></p></li>
+              <li data-step><time datetime="2021-07">July 2021</time><h4>The agreement is renewed</h4><p>The government renewed it for 25 years, counted from 19 June 2019. <a href="https://oceanagold.com/news/oceanagold-advises-didipio-ftaa-renewal-and-provides-operations-update" target="_blank" rel="noopener">Operator’s announcement</a></p></li>
+            </ol>
+            <p class="look-for"><b>Look for</b> water monitoring and tailings inspections dated both before and after the renewal.</p>
+            <a class="evidence-link" href="https://oceanagold.com/operations/didipio" target="_blank" rel="noopener">Read the operator’s profile</a>
+          </div>
+        </article>
+        <article class="story story-reverse" id="manicani-story" data-story aria-labelledby="manicani-title">
+          <div class="story-media">
+            <figure class="locator" data-site="manicani"><figcaption>Approximate location. Natural Earth coastline and relief.</figcaption></figure>
+            <dl class="sample-data">
+              <div><dt>Agreement area</dt><dd>1,165 ha</dd></div><div><dt>Agreement granted</dt><dd>1992</dd></div><div><dt>Court ruling</dt><dd>2026</dd></div>
+            </dl>
+          </div>
+          <div class="story-copy">
+            <h3 id="manicani-title">A small island, a long dispute</h3>
+            <p class="story-place">Eastern Samar · Nickel</p>
+            <p>On Manicani, the record runs through complaints, a suspension, an extension and a court case spread over three decades.</p>
+            <ol class="timeline" aria-label="Eastern Samar timeline">
+              <li data-step><time datetime="1992-10-28">28 October 1992</time><h4>A mineral agreement is granted</h4><p>Hinatuan Mining Corporation received a 25-year agreement. <a href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/70365" target="_blank" rel="noopener">Supreme Court decision</a></p></li>
+              <li data-step><time datetime="2000">2000 to 2002</time><h4>Complaint, then a stoppage</h4><p>Barangay officials, residents and the Borongan diocese complained. In November 2002 the environment secretary ordered operations stopped pending investigation. <a href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/70365" target="_blank" rel="noopener">Supreme Court decision</a></p></li>
+              <li data-step><time datetime="2022-03-02">2 March 2022</time><h4>DENR extends the agreement</h4><p>A DENR order extended the term and lifted the suspension. Island groups challenged it. <a href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/70365" target="_blank" rel="noopener">Supreme Court decision</a></p></li>
+              <li data-step><time datetime="2026-01-28">28 January 2026</time><h4>The petition is dismissed</h4><p>The Supreme Court found the petition for a writ of kalikasan, an environmental protection remedy, insufficient in form and substance. <a href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/70365" target="_blank" rel="noopener">Supreme Court decision</a></p></li>
+            </ol>
+            <p class="look-for"><b>Look for</b> coastal water sampling and the conditions attached to the extension.</p>
+            <a class="evidence-link" href="https://eia.emb.gov.ph/wp-content/uploads/2024/08/PH-notice_Manicani-Nickel-Mining-Project.pdf" target="_blank" rel="noopener">Read the 2024 hearing notice</a>
+          </div>
+        </article>
+        <article class="story" id="tampakan-story" data-story aria-labelledby="tampakan-title">
+          <div class="story-media">
+            <figure class="locator" data-site="tampakan"><figcaption>Approximate location. Natural Earth coastline and relief.</figcaption></figure>
+            <dl class="sample-data">
+              <div><dt>Impact study filed</dt><dd>2011</dd></div><div><dt>Certificate reported</dt><dd>2013</dd></div><div><dt>Status</dt><dd>Proposed</dd></div>
+            </dl>
+          </div>
+          <div class="story-copy">
+            <h3 id="tampakan-title">A large mine still on paper</h3>
+            <p class="story-place">South Cotabato · Copper and gold</p>
+            <p>Tampakan is proposed, so the questions are about forecasts: which land and water would be affected, who has agreed, and under what rules.</p>
+            <ol class="timeline" aria-label="South Cotabato timeline">
+              <li data-step><time datetime="2010">2010</time><h4>The province bans open pits</h4><p>South Cotabato’s ban on open-pit mining blocked the planned method. <a href="https://news.mongabay.com/2020/08/officials-quash-plan-for-now-to-develop-philippines-biggest-copper-mine/" target="_blank" rel="noopener">Mongabay report</a></p></li>
+              <li data-step><time datetime="2011">Late 2011</time><h4>The impact assessment is submitted</h4><p>The proponent says it presented its environmental impact assessment to government for review. <a href="https://smi.com.ph/sustainability/environment/" target="_blank" rel="noopener">Proponent’s overview</a></p></li>
+              <li data-step><time datetime="2013">2013</time><h4>A compliance certificate is reported</h4><p>The proponent’s company history says an Environmental Compliance Certificate was issued for Tampakan. <a href="https://smi.com.ph/about/our-history/" target="_blank" rel="noopener">Proponent’s history</a></p></li>
+              <li data-step><time datetime="2021-12">December 2021</time><h4>The national ban is lifted</h4><p>DENR reversed the nationwide open-pit ban. The provincial rule was a separate matter. <a href="https://www.philstar.com/business/2021/12/29/2150582/miners-welcome-lifting-ban-open-pit-method" target="_blank" rel="noopener">News report</a></p></li>
+              <li data-step><time datetime="2022-05-16">May to June 2022</time><h4>The province votes, the governor vetoes</h4><p>The provincial board voted to lift its ban, and the governor vetoed the measure in early June. He also said large-scale operations could proceed under national law, so check how the rule applies today. <a href="https://news.mongabay.com/2022/05/open-pit-mining-ban-lifted-in-philippine-province-clearing-way-for-copper-project/" target="_blank" rel="noopener">Report on the vote</a> · <a href="https://philippines.licas.news/2022/06/03/anti-mining-group-welcomes-veto-of-lifting-of-ban-on-open-pit-mining-in-mindanao/" target="_blank" rel="noopener">Report on the veto</a></p></li>
+            </ol>
+            <p class="look-for"><b>Look for</b> the projected pit and watershed footprint, and the consent record of the Blaan communities whose ancestral land is involved.</p>
+            <a class="evidence-link" href="https://smi.com.ph/sustainability/environment/" target="_blank" rel="noopener">Read the proponent’s overview</a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="watershed-section" id="watershed" aria-labelledby="watershed-title">
+    <section id="watershed" class="chapter" data-chapter aria-labelledby="watershed-title">
+      <header class="chapter-band" style="--band: var(--umber); --band-ink: var(--chart); --above: var(--chart)">
+        <div class="wrap band-grid">
+          <div class="sample-label band-label"><p class="sample-id">Stream</p><dl><div><dt>Model</dt><dd>Illustrative watershed</dd></div><div><dt>Scenarios</dt><dd>3</dd></div><div><dt>Real site</dt><dd>None</dd></div></dl></div>
+          <h2 id="watershed-title">From ridge to river</h2>
+          <p class="band-intro">A watershed is the land that drains into a common river or lake. Change how water moves across a slope and the effects can reach far beyond the mine.</p>
+        </div>
+      </header>
       <div class="wrap watershed-grid">
         <div class="watershed-text">
-          <h2 id="watershed-title">From ridge to river</h2>
-          <p>A watershed is the land that drains into a common river or lake. Change how water moves across a slope and the effects can reach far beyond the mine.</p>
           <ul class="model-stages" aria-label="Compare watershed scenarios">
             <li><button type="button" data-scenario="forested" aria-pressed="true">Forested slope</button><p>Vegetation helps hold soil in place. Rain still runs downhill into the stream.</p></li>
             <li><button type="button" data-scenario="disturbed" aria-pressed="false">Open pit</button><p>Runoff can carry loose sediment from exposed ground into the stream.</p></li>
@@ -235,34 +441,80 @@
       </div>
     </section>
 
-    <section id="act" class="action-section" aria-labelledby="action-title">
-      <div class="wrap action-layout">
-        <div>
-          <h2 id="action-title">From concern to evidence</h2>
-          <p>If you’re looking into a mine near you, start with a place, a date, and a specific question.</p>
+    <section id="impacts" class="chapter" data-chapter aria-labelledby="impacts-title">
+      <header class="chapter-band" style="--band: var(--tailings); --band-ink: var(--ink); --above: var(--chart)">
+        <div class="wrap band-grid">
+          <div class="sample-label band-label"><p class="sample-id">Floodplain</p><dl><div><dt>Pressures</dt><dd>4</dd></div><div><dt>Records</dt><dd>Tests, hazard maps, assessments</dd></div></dl></div>
+          <h2 id="impacts-title">When does mining go too far?</h2>
+          <p class="band-intro">Mining can provide jobs, metals, and public revenue. To judge whether it goes too far, ask how much land is disturbed, what pressure nearby projects add, and who bears the costs.</p>
         </div>
-        <div class="action-guide">
-          <article>
-            <h3 data-reveal>Find the project record</h3>
+      </header>
+      <div class="wrap impact-list">
+        <article style="--chip: var(--water)">
+          <h3>Water and mine waste</h3>
+          <div class="impact-body">
+            <p>Rain can carry loose soil into streams. Some exposed rock can also create acidic water that carries dissolved metals. Tailings, the fine waste left after ore processing, can pose long-term storage risks.</p>
+            <p class="look-for"><b>Look for</b> upstream and downstream test results across seasons, and a tailings inspection or emergency plan.</p>
+            <a href="https://www.epa.gov/nps/abandoned-mine-drainage" target="_blank" rel="noopener">U.S. EPA guide to mine drainage</a>
+          </div>
+        </article>
+        <article style="--chip: var(--ochre)">
+          <h3>Forests and steep slopes</h3>
+          <div class="impact-body">
+            <p>Pits, waste piles, and roads can clear and divide habitat. On steep ground, slope cuts and changed drainage can increase instability. Heavy rain, geology, and existing land use also shape the risk.</p>
+            <p class="look-for"><b>Look for</b> proposed clearing limits, slope hazard maps, and rehabilitation targets measured over time.</p>
+            <a href="https://nhess.copernicus.org/articles/21/1531/2021/" target="_blank" rel="noopener">Research on rainfall and landslides in Itogon</a>
+          </div>
+        </article>
+        <article style="--chip: var(--laterite)">
+          <h3>People, land, and closure</h3>
+          <div class="impact-body">
+            <p>Host communities may gain jobs and revenue while people farther downstream face different risks. Effects on land access, farms, and water can last after extraction ends.</p>
+            <p class="look-for"><b>Look for</b> who was consulted, who monitors commitments, and who pays for rehabilitation and post-closure care.</p>
+            <a href="https://lawphil.net/statutes/repacts/ra1995/ra_7942_1995.html" target="_blank" rel="noopener">Philippine Mining Act</a>
+          </div>
+        </article>
+        <article style="--chip: var(--umber)">
+          <h3>Combined pressure on a watershed</h3>
+          <div class="impact-body">
+            <p>Several mines, roads, and waste areas can drain into the same river. Their clearing, sediment, and water use can add up alongside farming, construction, and other activity upstream.</p>
+            <p class="look-for"><b>Look for</b> an assessment that considers the whole watershed, including nearby activity and existing pollution.</p>
+            <a href="https://www.epa.gov/sites/default/files/2014-04/documents/miningvol1.pdf" target="_blank" rel="noopener">Technical guide to mining impact assessments</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="act" class="chapter" data-chapter aria-labelledby="action-title">
+      <header class="chapter-band" style="--band: var(--silt); --band-ink: var(--ink); --above: var(--chart)">
+        <div class="wrap band-grid">
+          <div class="sample-label band-label"><p class="sample-id">River mouth</p><dl><div><dt>Steps</dt><dd>3</dd></div><div><dt>Offices</dt><dd>DENR EMB, MGB, PH-EITI</dd></div></dl></div>
+          <h2 id="action-title">From concern to evidence</h2>
+          <p class="band-intro">If you’re looking into a mine near you, start with a place, a date, and a specific question.</p>
+        </div>
+      </header>
+      <div class="wrap act-grid">
+        <ol class="steps">
+          <li>
+            <h3>Find the project record</h3>
             <p>Search by the operator or project name. Compare the approved location and conditions against what you want to understand. Keep the certificate number and date.</p>
             <a href="https://eiais.emb.gov.ph/internal/public/Approved.aspx" target="_blank" rel="noopener">Search DENR approval records</a>
-          </article>
-          <article>
-            <h3 data-reveal>Document what you can observe</h3>
+          </li>
+          <li>
+            <h3>Document what you can observe</h3>
             <p>From a safe public location, note where and when you saw the change. Keep original photos and describe what’s visible, such as cloudy water after rain. Leave the cause open until you have supporting records.</p>
             <a href="https://hazardhunter.georisk.gov.ph/" target="_blank" rel="noopener">Check the area’s mapped hazards</a>
-          </article>
-          <article>
-            <h3 data-reveal>Ask a specific question</h3>
+          </li>
+          <li>
+            <h3>Ask a specific question</h3>
             <p>Contact the responsible regional office. Give the location, dates, and source documents you found. Ask for records that can answer your question, such as recent monitoring results or inspection findings.</p>
             <a href="https://mgb.gov.ph/" target="_blank" rel="noopener">Find Mines and Geosciences Bureau offices</a>
-          </article>
-        </div>
-      </div>
-      <div class="wrap" id="record-check">
-        <div class="record-layout">
-          <div>
-            <h3 data-reveal>What can each record tell you?</h3>
+          </li>
+        </ol>
+
+        <div class="record-check" id="record-check">
+          <div class="record-intro">
+            <h3>What can each record tell you?</h3>
             <p>A river runs cloudy after rain. You want to know whether water quality changes downstream of a mine.</p>
           </div>
           <dl class="record-options">
@@ -272,50 +524,25 @@
           </dl>
         </div>
       </div>
-    </section>
 
-    <section id="impacts" class="impact-section wrap" aria-labelledby="impacts-title">
-      <div class="section-head">
-        <h2 id="impacts-title">When does mining go too far?</h2>
-        <p>Mining can provide jobs, metals, and public revenue. To judge whether it goes too far, ask how much land is disturbed, what pressure nearby projects add, and who bears the costs.</p>
-      </div>
-      <div class="impact-list">
-        <article>
-          <h3>Water and mine waste</h3>
-          <div><p>Rain can carry loose soil into streams. Some exposed rock can also create acidic water that carries dissolved metals. Tailings, the fine waste left after ore processing, can pose long-term storage risks.</p><p><b>Look for</b> upstream and downstream test results across seasons, and a tailings inspection or emergency plan.</p><a href="https://www.epa.gov/nps/abandoned-mine-drainage" target="_blank" rel="noopener">U.S. EPA guide to mine drainage</a></div>
-        </article>
-        <article>
-          <h3>Forests and steep slopes</h3>
-          <div><p>Pits, waste piles, and roads can clear and divide habitat. On steep ground, slope cuts and changed drainage can increase instability. Heavy rain, geology, and existing land use also shape the risk.</p><p><b>Look for</b> proposed clearing limits, slope hazard maps, and rehabilitation targets measured over time.</p><a href="https://nhess.copernicus.org/articles/21/1531/2021/" target="_blank" rel="noopener">Research on rainfall and landslides in Itogon</a></div>
-        </article>
-        <article>
-          <h3>People, land, and closure</h3>
-          <div><p>Host communities may gain jobs and revenue while people farther downstream face different risks. Effects on land access, farms, and water can last after extraction ends.</p><p><b>Look for</b> who was consulted, who monitors commitments, and who pays for rehabilitation and post-closure care.</p><a href="https://lawphil.net/statutes/repacts/ra1995/ra_7942_1995.html" target="_blank" rel="noopener">Philippine Mining Act</a></div>
-        </article>
-        <article>
-          <h3>Combined pressure on a watershed</h3>
-          <div><p>Several mines, roads, and waste areas can drain into the same river. Their clearing, sediment, and water use can add up alongside farming, construction, and other activity upstream.</p><p><b>Look for</b> an assessment that considers the whole watershed, including nearby activity and existing pollution.</p><a href="https://www.epa.gov/sites/default/files/2014-04/documents/miningvol1.pdf" target="_blank" rel="noopener">Technical guide to mining impact assessments</a></div>
-        </article>
-      </div>
-    </section>
-
-    <section id="sources" class="sources-section" aria-labelledby="sources-title">
-      <div class="wrap sources-grid">
-        <div>
-          <h2 id="sources-title">Follow the evidence</h2>
-          <p>Start with the records for the specific project. A permit tells you what was authorized. Monitoring and inspections tell you how the project performed.</p>
-        </div>
-        <div class="source-list">
-          <a href="https://eiais.emb.gov.ph/internal/public/Approved.aspx" target="_blank" rel="noopener"><strong>DENR Environmental Management Bureau</strong><span>Find Environmental Compliance Certificates and approval records.</span></a>
-          <a href="https://ph-eiti.dof.gov.ph/edge.html" target="_blank" rel="noopener"><strong>Philippine Extractive Industries Transparency Initiative</strong><span>Explore agreements, project disclosures, and extractive revenues.</span></a>
-          <a href="https://mgb.gov.ph/" target="_blank" rel="noopener"><strong>Mines and Geosciences Bureau</strong><span>Find mining and geohazard information and regional offices.</span></a>
+      <div class="sources" id="sources" aria-labelledby="sources-title">
+        <div class="wrap sources-grid">
+          <div>
+            <h2 id="sources-title">Follow the evidence</h2>
+            <p>Start with the records for the specific project. A permit tells you what was authorized. Monitoring and inspections tell you how the project performed.</p>
+          </div>
+          <div class="source-list">
+            <a href="https://eiais.emb.gov.ph/internal/public/Approved.aspx" target="_blank" rel="noopener"><strong>DENR Environmental Management Bureau</strong><span>Find Environmental Compliance Certificates and approval records.</span></a>
+            <a href="https://ph-eiti.dof.gov.ph/edge.html" target="_blank" rel="noopener"><strong>Philippine Extractive Industries Transparency Initiative</strong><span>Explore agreements, project disclosures, and extractive revenues.</span></a>
+            <a href="https://mgb.gov.ph/" target="_blank" rel="noopener"><strong>Mines and Geosciences Bureau</strong><span>Find mining and geohazard information and regional offices.</span></a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap"><a class="brand" href="#top"><img src="./assets/bakas.svg" alt="" width="34" height="34"><span>Bakas<small>Philippine Mining Atlas</small></span></a><p>Case sources reviewed November 2026</p><a href="#top">Back to top</a></div>
+    <div class="wrap"><a class="brand" href="#top"><img src="./assets/bakas.svg" alt="" width="30" height="30"><span>Bakas<small>Philippine Mining Atlas</small></span></a><p>Case sources reviewed November 2026</p><a href="#top">Back to the ridge</a></div>
   </footer>
 </body>
 </html>

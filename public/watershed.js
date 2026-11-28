@@ -24,7 +24,7 @@ for (const button of scenarioButtons) {
       option.setAttribute('aria-pressed', String(option === button));
     }
     terrain.dataset.scenario = scenario;
-    model?.setScenario(scenario);
+    model?.setScenario(scenario, motionOn());
     if (rainState === 'done') rainNote.textContent = runoffNotes[scenario];
   });
 }
@@ -109,6 +109,7 @@ async function loadModel() {
     modelView.hidden = false;
     modelStatus.textContent = 'Drag to rotate or use the view controls.';
   } catch {
+    terrain.classList.add('three-failed');
     modelStatus.textContent = '3D is unavailable on this device. The diagrams and scenario controls still work.';
   }
 }
