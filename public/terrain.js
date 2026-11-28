@@ -5,6 +5,11 @@ const pi = Math.PI;
 const up = new THREE.Vector3(0, 1, 0);
 const gaussian = (value, width) => Math.exp(-((value / width) ** 2));
 const streamX = (z) => 2.25 + 0.65 * Math.sin(z * 0.88 - 0.3);
+const sedimentRoute = (t) => [
+  -0.68 + (streamX(0.73) + 0.68) * t,
+  -0.61 + 1.34 * t + 0.34 * Math.sin(pi * t),
+];
+const diversionRoute = (t) => [-0.50 + 1.72 * t, -0.59 + 1.17 * t];
 const pitRadius = (x, z) => Math.hypot((x + 2.25) / 1.92, (z + 0.82) / 1.48);
 const noise = (x, z) => Math.sin(x * 2.68 + z * 0.94) * Math.cos(z * 2.13 - x * 0.83);
 
@@ -147,19 +152,13 @@ function buildWatershed(scenario) {
   if (scenario === 'disturbed') {
     channel(scene, scenario, route.slice(0, 72), 0.24, '#6cb4b8');
     channel(scene, scenario, route.slice(71), 0.24, '#a97950');
-    const sediment = Array.from({ length: 80 }, (_, i) => {
-      const t = i / 79;
-      return [-0.68 + (streamX(0.73) + 0.68) * t, -0.61 + 1.34 * t + 0.34 * Math.sin(pi * t)];
-    });
+    const sediment = Array.from({ length: 80 }, (_, i) => sedimentRoute(i / 79));
     channel(scene, scenario, sediment, 0.115, '#a97950');
   } else {
     channel(scene, scenario, route, 0.24, '#6cb4b8');
   }
   if (scenario === 'controls') {
-    const diversion = Array.from({ length: 40 }, (_, i) => {
-      const t = i / 39;
-      return [-0.50 + 1.72 * t, -0.59 + 1.17 * t];
-    });
+    const diversion = Array.from({ length: 40 }, (_, i) => diversionRoute(i / 39));
     channel(scene, scenario, diversion, 0.08, '#b1be8c');
     const pond = Array.from({ length: 15 }, (_, i) => [1.22, 0.55 + 0.029 * i]);
     channel(scene, scenario, pond, 0.25, '#72b3a4');
@@ -177,6 +176,61 @@ function disposeGroup(group) {
     if (object.isInstancedMesh) object.dispose();
   });
   resources.forEach((resource) => resource.dispose());
+}
+
+function weatherLayer(scene) {
+  const dropCount = 180;
+  const dropGeometry = new THREE.BufferGeometry();
+  const dropPositions = new THREE.BufferAttribute(new Float32Array(dropCount * 6), 3);
+  dropGeometry.setAttribute('position', dropPositions.setUsage(THREE.DynamicDrawUsage));
+  const rain = new THREE.LineSegments(dropGeometry, new THREE.LineBasicMaterial({ color: '#e6fbf4', transparent: true, depthWrite: false }));
+  rain.frustumCulled = false;
+
+  const flowGeometry = new THREE.BufferGeometry();
+  const flowPositions = new THREE.BufferAttribute(new Float32Array(54 * 3), 3);
+  flowGeometry.setAttribute('position', flowPositions.setUsage(THREE.DynamicDrawUsage));
+  const runoff = new THREE.Points(flowGeometry, new THREE.PointsMaterial({ size: 0.105, color: '#b9fbef' }));
+  runoff.frustumCulled = false;
+  const drops = Array.from({ length: dropCount }, (_, index) => [
+    -5.94 + ((index * 769) % 991) / 991 * 11.88,
+    -3.94 + ((index * 853) % 997) / 997 * 7.88,
+    ((index * 617) % 983) / 983,
+  ]);
+  let ground = [];
+  let currentScenario;
+
+  rain.visible = runoff.visible = false;
+  scene.add(rain, runoff);
+
+  return (seconds, scenario, raining) => {
+    rain.visible = raining;
+    runoff.visible = seconds !== null;
+    if (seconds === null) return;
+    if (currentScenario !== scenario) {
+      ground = drops.map(([x, z]) => heightAt(x, z, scenario));
+      currentScenario = scenario;
+    }
+    if (raining) {
+      rain.material.opacity = Math.min(0.8, 0.29 + seconds * 0.6, (4.2 - seconds) * 1.1);
+      drops.forEach(([x, z, phase], index) => {
+        const y = ground[index] + 0.08 + ((phase + 1 - (seconds * 2.25) % 1) % 1) * 3;
+        dropPositions.setXYZ(index * 2, x, y, z);
+        dropPositions.setXYZ(index * 2 + 1, x + .09, y + .32, z - .06);
+      });
+      dropPositions.needsUpdate = true;
+    }
+    const hasBranch = scenario !== 'forested';
+    flowGeometry.setDrawRange(0, hasBranch ? 54 : 36);
+    runoff.material.color.set(scenario === 'disturbed' ? '#ffd19c' : '#baf6eb');
+    for (let i = 0; i < flowGeometry.drawRange.count; i++) {
+      const phase = (i * 0.618 + seconds * 0.27) % 1;
+      const z = -3.98 + 7.92 * phase;
+      const route = scenario === 'disturbed' ? sedimentRoute : diversionRoute;
+      const [px, pz] = i < 36 ? [streamX(z), z] : route(phase);
+      flowPositions.setXYZ(i, px + Math.sin(i * 3) * .046, heightAt(px, pz, scenario) + .085, pz);
+    }
+    flowPositions.needsUpdate = true;
+  };
 }
 
 export function mountTerrain(container, initialScenario) {
@@ -205,6 +259,10 @@ export function mountTerrain(container, initialScenario) {
 
   let watershed = buildWatershed(initialScenario);
   scene.add(watershed);
+  const weather = weatherLayer(scene);
+  let activeScenario = initialScenario;
+  let rainTime = null;
+  let raining = false;
   const resize = () => {
     const { clientWidth, clientHeight } = container;
     camera.aspect = clientWidth / clientHeight;
@@ -222,6 +280,14 @@ export function mountTerrain(container, initialScenario) {
       disposeGroup(watershed);
       watershed = buildWatershed(scenario);
       scene.add(watershed);
+      activeScenario = scenario;
+      weather(rainTime, activeScenario, raining);
+      render();
+    },
+    drawWeather(seconds, active) {
+      rainTime = seconds;
+      raining = active;
+      weather(seconds, activeScenario, active);
       render();
     },
     view(direction) {

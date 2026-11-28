@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore six Philippine mountain and upland mining cases and learn how impacts can travel from slopes to rivers and communities.">
-  <meta name="theme-color" content="#f6f4ec">
+  <meta name="theme-color" content="#102721">
   <title>Bakas | Philippine Mining Atlas</title>
   <link rel="icon" href="./assets/bakas.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
@@ -13,79 +13,154 @@
   </script>
   <script type="module" src="./atlas.js"></script>
   <script type="module" src="./watershed.js"></script>
+  <script type="module" src="./site-motion.js"></script>
+  <link rel="stylesheet" href="./atlas-experience.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <p id="local-preview-notice" class="local-preview-notice" hidden>
+    This page was opened as a file. Double-click <strong>Start Bakas.cmd</strong> in the project folder to open the interactive map and 3D model.
+  </p>
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('local-preview-notice').hidden = false;
+    }
+  </script>
   <header class="site-header" id="top">
     <div class="header-inner">
       <a class="brand" href="#top"><img src="./assets/bakas.svg" alt="" width="38" height="38"><span>Bakas<small>Philippine Mining Atlas</small></span></a>
       <nav aria-label="Main navigation">
         <a href="#atlas">The atlas</a>
-        <a href="#watershed">3D model</a>
-        <a href="#sources">Sources</a>
+        <a href="#stories">Case stories</a>
+        <a href="#watershed">3D watershed</a>
+        <a href="#act">Take action</a>
       </nav>
+      <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>Reduce motion</button>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <img class="hero-photo" src="./assets/mountain-mining.webp" alt="" fetchpriority="high" width="1536" height="1024">
-      <div class="hero-content wrap">
-        <h1 id="hero-title">What mining<br>leaves behind</h1>
-        <p>From the Cordillera to Mindanao, explore where mining reshapes Philippine uplands and what that can mean for rivers, forests, and the people who live downstream.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#atlas">Explore the atlas</a>
-          <a class="button light-outline" href="#watershed">See the 3D model</a>
-        </div>
-      </div>
-      <span class="photo-credit">Illustrative aerial image · AI-generated</span>
-    </section>
-
-    <section id="atlas" class="atlas-section wrap" aria-labelledby="atlas-title">
-      <div class="section-head">
-        <h2 id="atlas-title">Where mining leaves a mark</h2>
-        <p>Explore six selected cases. Use the map or the case list to see what the evidence says about each place.</p>
-      </div>
-
-      <div class="filters" role="group" aria-label="Filter cases by island group">
-        <button type="button" data-region="all" aria-pressed="true">All cases</button>
-        <button type="button" data-region="Luzon" aria-pressed="false">Luzon</button>
-        <button type="button" data-region="Visayas" aria-pressed="false">Visayas</button>
-        <button type="button" data-region="Mindanao" aria-pressed="false">Mindanao</button>
-      </div>
-
-      <div class="atlas-grid">
+    <section id="atlas" class="atlas-section" aria-labelledby="atlas-title">
+      <div class="wrap">
+        <div class="atlas-grid">
+          <div class="atlas-lead">
+            <h1 id="atlas-title">What mining<br>leaves behind</h1>
+            <p>Six cases across the Philippine uplands. Pick a place to see what happened and where the evidence leads.</p>
+            <div class="filters" role="group" aria-label="Filter cases by island group">
+              <button type="button" data-region="all" aria-pressed="true">All cases</button>
+              <button type="button" data-region="Luzon" aria-pressed="false">Luzon</button>
+              <button type="button" data-region="Visayas" aria-pressed="false">Visayas</button>
+              <button type="button" data-region="Mindanao" aria-pressed="false">Mindanao</button>
+            </div>
+          </div>
         <div class="map-pane">
-          <div class="map-heading"><strong>Philippines</strong><span id="map-count">6 cases</span></div>
+          <div class="map-heading">
+            <div><strong>Philippines</strong><span id="map-count" aria-live="polite">6 cases</span></div>
+            <button type="button" id="reset-map" class="map-reset" aria-disabled="true">Reset view</button>
+          </div>
           <div class="map-frame" role="group" aria-label="Philippines map and case markers">
-            <svg class="map-art" viewBox="0 0 570 655" aria-hidden="true">
-              <defs><pattern id="graticule" width="68" height="70" x="13" y="10" patternUnits="userSpaceOnUse"><path d="M 68 0 H 0 V 70" fill="none" stroke="#9eb195" stroke-opacity=".22"></path></pattern></defs>
+            <div class="map-world">
+              <svg class="map-art" viewBox="0 0 570 655" aria-hidden="true">
+                <defs>
+                  <pattern id="graticule" width="68" height="70" x="13" y="10" patternUnits="userSpaceOnUse"><path d="M 68 0 H 0 V 70" fill="none" stroke="#abccbe" stroke-opacity=".23"></path></pattern>
+                  <clipPath id="land-clip" clipPathUnits="userSpaceOnUse"><use href="#coastline"></use></clipPath>
+                </defs>
               <rect width="570" height="655" fill="url(#graticule)"></rect>
               <path id="coastline" fill-rule="evenodd"></path>
+              <image href="./assets/philippines-relief.webp" width="570" height="655" clip-path="url(#land-clip)" preserveAspectRatio="none" class="map-relief"></image>
               <g class="map-labels">
                 <text x="325" y="153">LUZON</text>
                 <text x="461" y="359">VISAYAS</text>
                 <text x="412" y="588">MINDANAO</text>
-                <text class="water-label" x="79" y="304"><tspan x="79">West Philippine</tspan><tspan x="79" dy="25">Sea</tspan></text>
+                <text class="water-label" x="96" y="304"><tspan x="96">West Philippine</tspan><tspan x="96" dy="25">Sea</tspan></text>
                 <text class="water-label" x="501" y="245"><tspan x="501">Philippine</tspan><tspan x="501" dy="25">Sea</tspan></text>
                 <text class="water-label" x="145" y="540">Sulu Sea</text>
               </g>
-            </svg>
-            <div id="map-markers"></div>
+              </svg>
+              <div id="map-markers"></div>
+            </div>
+            <div class="map-sweep" aria-hidden="true"></div>
+            <div class="map-north" aria-hidden="true"><svg viewBox="0 0 24 30" width="20" height="25" fill="none"><path d="m12 2 8 22-8-5-8 5L12 2Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v17l-8 5L12 2Z" fill="currentColor"/></svg><span>N</span></div>
             <div id="map-status" class="map-status" role="status" hidden></div>
           </div>
-          <div class="map-foot"><span>Markers show approximate locations</span><a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener">Natural Earth</a></div>
+          <div class="map-foot"><span>Approximate locations</span><a class="jump-to-case" href="#case-detail">View selected case</a><a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener">Natural Earth</a></div>
         </div>
-        <div class="case-pane">
-          <div id="case-detail" aria-live="polite" aria-atomic="true"></div>
-          <div class="case-index">
-            <h3>Case list</h3>
-            <div id="case-list"></div>
+          <div class="case-pane">
+            <div id="case-detail" aria-live="polite" aria-atomic="true"></div>
           </div>
         </div>
+        <div class="case-index">
+          <h2>Case list</h2>
+          <div id="case-list"></div>
+        </div>
+        <p class="atlas-note">Six selected cases. The atlas does not rank mines or show permit boundaries.</p>
+        <noscript><p>Turn on JavaScript to use the map and read the case profiles. The case stories and impact guide are available below.</p></noscript>
       </div>
-      <p class="atlas-note">These cases illustrate different kinds of risk and evidence. The atlas does not rank mines, track live permit status, or show mine boundaries.</p>
-      <noscript><p>Turn on JavaScript to use the map and read the case profiles. The impact guide and source notes are available below.</p></noscript>
+    </section>
+
+    <section id="stories" class="stories-section" aria-labelledby="stories-title">
+      <div class="wrap">
+        <div class="section-head story-intro">
+          <h2 id="stories-title">Two places, two kinds of risk</h2>
+          <p>Follow a documented tailings spill in Marinduque and a typhoon-triggered landslide in a Benguet mining district.</p>
+        </div>
+
+        <article class="story" id="marcopper-story" data-story aria-labelledby="marcopper-title">
+          <div class="story-media">
+            <figure>
+              <img src="./assets/marcopper-tapian.webp" alt="The Tapian pit lake with tailings deposits marked near the shore." width="1100" height="420" loading="lazy">
+              <figcaption>Tapian pit lake, Marinduque, May 2000. <a href="https://pubs.usgs.gov/of/2000/ofr-00-0397/ofr-00-0397.pdf" target="_blank" rel="noopener">USGS field report</a></figcaption>
+            </figure>
+            <div class="story-route" aria-hidden="true">
+              <svg viewBox="0 0 540 52" preserveAspectRatio="none"><path class="route-base" d="M8 15C112 16 121 38 268 30S432 20 532 42"/><path class="route-flow" pathLength="1" d="M8 15C112 16 121 38 268 30S432 20 532 42"/></svg>
+              <div><span>Tapian pit</span><span>Makulapnit</span><span>Boac River</span></div>
+            </div>
+          </div>
+          <div class="story-copy">
+            <p class="story-place">Marinduque · Copper</p>
+            <h3 id="marcopper-title">A spill travelled downriver</h3>
+            <p>Waste stored in a former open pit found a route out of the mine and into the river system.</p>
+            <ol class="timeline" aria-label="Marcopper timeline">
+              <li data-step><time datetime="1990">1990</time><h4>The pit became a waste storage site</h4><p>Tailings from the mill were piped into the former Tapian open pit. A plugged drainage tunnel once carried water from the pit into the Makulapnit River.</p></li>
+              <li data-step><time datetime="1996-03-24">24 March 1996</time><h4>The tunnel plug failed</h4><p>Researchers estimated that 1.5 to 3 million cubic metres of tailings entered the Makulapnit and Boac river system.</p></li>
+              <li data-step><time datetime="2000-05">May 2000</time><h4>Researchers returned to the island</h4><p>A USGS team examined the spill four years later and investigated other concerns, including acidic drainage near the mine.</p></li>
+            </ol>
+            <a class="evidence-link" href="https://pubs.usgs.gov/of/2000/ofr-00-0397/ofr-00-0397.pdf" target="_blank" rel="noopener">Read the field report</a>
+          </div>
+        </article>
+
+        <article class="story story-reverse" id="itogon-story" data-story aria-labelledby="itogon-title">
+          <div class="story-media">
+            <figure data-photo="slope">
+              <img src="./assets/itogon-ucab.webp" alt="The exposed upper slope cuts across a road near homes in Ucab, Itogon." width="578" height="434" loading="lazy">
+              <figcaption>Where the slope began to fail. <a href="https://nhess.copernicus.org/articles/21/1531/2021/#Ch1.F5" target="_blank" rel="noopener">Abancó and colleagues, CC BY 4.0</a></figcaption>
+            </figure>
+            <figure data-photo="runout" hidden>
+              <img src="./assets/itogon-runout.webp" alt="Loose rock and earth fill the valley below the failed slope in Ucab." width="578" height="434" loading="lazy">
+              <figcaption>Looking downhill from the road along the debris path. <a href="https://nhess.copernicus.org/articles/21/1531/2021/#Ch1.F5" target="_blank" rel="noopener">Abancó and colleagues, CC BY 4.0</a></figcaption>
+            </figure>
+            <div class="photo-options" role="group" aria-label="Compare photos of the Ucab landslide" hidden>
+              <button type="button" data-view-photo="slope" aria-pressed="true">Upper slope</button>
+              <button type="button" data-view-photo="runout" aria-pressed="false">Debris path</button>
+            </div>
+            <div class="story-route" aria-hidden="true">
+              <svg viewBox="0 0 540 52" preserveAspectRatio="none"><path class="route-base" d="M8 9C115 7 172 10 268 21S426 47 532 42"/><path class="route-flow" pathLength="1" d="M8 9C115 7 172 10 268 21S426 47 532 42"/></svg>
+              <div><span>Typhoon rain</span><span>Steep slope</span><span>Exposed settlement</span></div>
+            </div>
+          </div>
+          <div class="story-copy">
+            <p class="story-place">Benguet · Gold mining district</p>
+            <h3 id="itogon-title">A typhoon exposed a slope hazard</h3>
+            <p>Understanding this case requires looking at the storm, the terrain, and where people were staying.</p>
+            <ol class="timeline" aria-label="Itogon timeline">
+              <li data-step><time datetime="2018-09">September 2018</time><h4>Ompong brought heavy rain</h4><p>Typhoon Ompong, internationally named Mangkhut, passed over northern Luzon and triggered landslides around Itogon.</p></li>
+              <li data-step><time datetime="2018-09-15">15 September 2018</time><h4>A slope failed in Ucab</h4><p>A major landslide struck near First Gate in Ucab, where small-scale miners and their families were staying.</p></li>
+              <li data-step><time datetime="2021">2021</time><h4>Researchers mapped 1,101 landslides</h4><p>The inventory covered the wider study area around Itogon. Researchers compared rainfall, soil moisture and slope conditions to understand where the ground gave way.</p></li>
+            </ol>
+            <a class="evidence-link" href="https://nhess.copernicus.org/articles/21/1531/2021/" target="_blank" rel="noopener">Read the landslide study</a>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="watershed-section" id="watershed" aria-labelledby="watershed-title">
@@ -104,6 +179,8 @@
             <li><span class="key-dot river"></span>Stream</li>
             <li><span class="key-dot village"></span>Downstream homes</li>
           </ol>
+          <button class="rain-button" id="rain-button" type="button" hidden>Play rain</button>
+          <p id="rain-note" class="rain-note" role="status">Compare how runoff travels under each scenario.</p>
         </div>
         <div class="model-pane">
           <div id="terrain" class="terrain" data-scenario="forested" role="group" aria-label="Illustrative 3D watershed model">
@@ -118,6 +195,48 @@
             </div>
           </div>
           <p class="model-note">Illustrative model. Terrain, runoff, and controls are simplified and show no real site.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="act" class="action-section" aria-labelledby="action-title">
+      <div class="wrap action-layout">
+        <div>
+          <h2 id="action-title">From concern to evidence</h2>
+          <p>If you’re looking into a mine near you, start with a place, a date, and a specific question.</p>
+        </div>
+        <div class="action-guide">
+          <details open>
+            <summary>Find the project record</summary>
+            <p>Search by the operator or project name. Compare the approved location and conditions against what you want to understand. Keep the certificate number and date.</p>
+            <a href="https://eiais.emb.gov.ph/internal/public/Approved.aspx" target="_blank" rel="noopener">Search DENR approval records</a>
+          </details>
+          <details>
+            <summary>Document what you can observe</summary>
+            <p>From a safe public location, note where and when you saw the change. Keep original photos and describe what’s visible, such as cloudy water after rain. Leave the cause open until you have supporting records.</p>
+            <a href="https://hazardhunter.georisk.gov.ph/" target="_blank" rel="noopener">Check the area’s mapped hazards</a>
+          </details>
+          <details>
+            <summary>Ask a specific question</summary>
+            <p>Contact the responsible regional office. Give the location, dates, and source documents you found. Ask for records that can answer your question, such as recent monitoring results or inspection findings.</p>
+            <a href="https://mgb.gov.ph/" target="_blank" rel="noopener">Find Mines and Geosciences Bureau offices</a>
+          </details>
+        </div>
+      </div>
+      <div class="wrap" hidden id="record-check">
+        <div class="record-layout">
+          <div>
+            <h3>Which record would you ask for?</h3>
+            <p>A river runs cloudy after rain. You want to know whether water quality changes downstream of a mine.</p>
+          </div>
+          <div>
+            <div class="record-options" role="group" aria-label="Choose a record to check">
+              <button type="button" data-record="photo" aria-pressed="false">A river photo</button>
+              <button type="button" data-record="permit" aria-pressed="false">A permit</button>
+              <button type="button" data-record="sample" aria-pressed="false">Water test results</button>
+            </div>
+            <p id="record-feedback" role="status">Choose one to see what it can tell you.</p>
+          </div>
         </div>
       </div>
     </section>
