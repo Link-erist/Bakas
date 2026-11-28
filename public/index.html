@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore six Philippine mountain and upland mining cases and learn how impacts can travel from slopes to rivers and communities.">
+  <meta name="theme-color" content="#f6f4ec">
+  <title>Bakas | Philippine Mining Atlas</title>
+  <link rel="icon" href="./assets/bakas.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}
+  </script>
+  <script type="module" src="./atlas.js"></script>
+  <script type="module" src="./watershed.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top"><img src="./assets/bakas.svg" alt="" width="38" height="38"><span>Bakas<small>Philippine Mining Atlas</small></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#atlas">The atlas</a>
+        <a href="#watershed">3D model</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-photo" src="./assets/mountain-mining.webp" alt="" fetchpriority="high" width="1536" height="1024">
+      <div class="hero-content wrap">
+        <h1 id="hero-title">What mining<br>leaves behind</h1>
+        <p>From the Cordillera to Mindanao, explore where mining reshapes Philippine uplands and what that can mean for rivers, forests, and the people who live downstream.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#atlas">Explore the atlas</a>
+          <a class="button light-outline" href="#watershed">See the 3D model</a>
+        </div>
+      </div>
+      <span class="photo-credit">Illustrative aerial image · AI-generated</span>
+    </section>
+
+    <section id="atlas" class="atlas-section wrap" aria-labelledby="atlas-title">
+      <div class="section-head">
+        <h2 id="atlas-title">Where mining leaves a mark</h2>
+        <p>Explore six selected cases. Use the map or the case list to see what the evidence says about each place.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter cases by island group">
+        <button type="button" data-region="all" aria-pressed="true">All cases</button>
+        <button type="button" data-region="Luzon" aria-pressed="false">Luzon</button>
+        <button type="button" data-region="Visayas" aria-pressed="false">Visayas</button>
+        <button type="button" data-region="Mindanao" aria-pressed="false">Mindanao</button>
+      </div>
+
+      <div class="atlas-grid">
+        <div class="map-pane">
+          <div class="map-heading"><strong>Philippines</strong><span id="map-count">6 cases</span></div>
+          <div class="map-frame" role="group" aria-label="Philippines map and case markers">
+            <svg class="map-art" viewBox="0 0 570 655" aria-hidden="true">
+              <defs><pattern id="graticule" width="68" height="70" x="13" y="10" patternUnits="userSpaceOnUse"><path d="M 68 0 H 0 V 70" fill="none" stroke="#9eb195" stroke-opacity=".22"></path></pattern></defs>
+              <rect width="570" height="655" fill="url(#graticule)"></rect>
+              <path id="coastline" fill-rule="evenodd"></path>
+              <g class="map-labels">
+                <text x="325" y="153">LUZON</text>
+                <text x="461" y="359">VISAYAS</text>
+                <text x="412" y="588">MINDANAO</text>
+                <text class="water-label" x="79" y="304"><tspan x="79">West Philippine</tspan><tspan x="79" dy="25">Sea</tspan></text>
+                <text class="water-label" x="501" y="245"><tspan x="501">Philippine</tspan><tspan x="501" dy="25">Sea</tspan></text>
+                <text class="water-label" x="145" y="540">Sulu Sea</text>
+              </g>
+            </svg>
+            <div id="map-markers"></div>
+            <div id="map-status" class="map-status" role="status" hidden></div>
+          </div>
+          <div class="map-foot"><span>Markers show approximate locations</span><a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener">Natural Earth</a></div>
+        </div>
+        <div class="case-pane">
+          <div id="case-detail" aria-live="polite" aria-atomic="true"></div>
+          <div class="case-index">
+            <h3>Case list</h3>
+            <div id="case-list"></div>
+          </div>
+        </div>
+      </div>
+      <p class="atlas-note">These cases illustrate different kinds of risk and evidence. The atlas does not rank mines, track live permit status, or show mine boundaries.</p>
+      <noscript><p>Turn on JavaScript to use the map and read the case profiles. The impact guide and source notes are available below.</p></noscript>
+    </section>
+
+    <section class="watershed-section" id="watershed" aria-labelledby="watershed-title">
+      <div class="wrap watershed-grid">
+        <div class="watershed-text">
+          <h2 id="watershed-title">From ridge to river</h2>
+          <p>A watershed is the land that drains into a common river or lake. Change how water moves across a slope and the effects can reach far beyond the mine.</p>
+          <div class="model-stages" role="group" aria-label="Compare watershed scenarios">
+            <button type="button" data-scenario="forested" aria-pressed="true">Forested slope</button>
+            <button type="button" data-scenario="disturbed" aria-pressed="false">Open pit</button>
+            <button type="button" data-scenario="controls" aria-pressed="false">With controls</button>
+          </div>
+          <p id="scenario-note" class="scenario-note" aria-live="polite">Vegetation and roots help hold soil in place. Rain still runs downhill into the stream.</p>
+          <ol class="model-key" aria-label="Landmarks shown on the model">
+            <li><span class="key-dot ridge"></span>Upland slope</li>
+            <li><span class="key-dot river"></span>Stream</li>
+            <li><span class="key-dot village"></span>Downstream homes</li>
+          </ol>
+        </div>
+        <div class="model-pane">
+          <div id="terrain" class="terrain" data-scenario="forested" role="group" aria-label="Illustrative 3D watershed model">
+            <div class="terrain-fallback" aria-hidden="true"><span class="hill hill-back"></span><span class="hill hill-front"></span><span class="fallback-stream"></span><span class="fallback-homes"></span></div>
+          </div>
+          <div class="model-footer">
+            <span id="model-status" role="status">Loading the 3D model…</span>
+            <div class="model-view" id="model-view" role="group" aria-label="Model view controls" hidden>
+              <button type="button" data-view="left" aria-label="Rotate model left">Turn left</button>
+              <button type="button" data-view="right" aria-label="Rotate model right">Turn right</button>
+              <button type="button" data-view="reset">Reset view</button>
+            </div>
+          </div>
+          <p class="model-note">Illustrative model. Terrain, runoff, and controls are simplified and show no real site.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="impacts" class="impact-section wrap" aria-labelledby="impacts-title">
+      <div class="section-head">
+        <h2 id="impacts-title">When does mining go too far?</h2>
+        <p>Mining can provide jobs, metals, and public revenue. To judge whether it goes too far, ask how much land is disturbed, what pressure nearby projects add, and who bears the costs.</p>
+      </div>
+      <div class="impact-list">
+        <details open>
+          <summary><span>01</span><strong>Water and mine waste</strong></summary>
+          <div><p>Rain can carry loose soil into streams. Some exposed rock can also create acidic water that carries dissolved metals. Tailings, the fine waste left after ore processing, can pose long-term storage risks.</p><p><b>Look for</b> upstream and downstream test results across seasons, and a tailings inspection or emergency plan.</p><a href="https://www.epa.gov/nps/abandoned-mine-drainage" target="_blank" rel="noopener">U.S. EPA guide to mine drainage</a></div>
+        </details>
+        <details>
+          <summary><span>02</span><strong>Forests and steep slopes</strong></summary>
+          <div><p>Pits, waste piles, and roads can clear and divide habitat. On steep ground, slope cuts and changed drainage can increase instability. Heavy rain, geology, and existing land use also shape the risk.</p><p><b>Look for</b> proposed clearing limits, slope hazard maps, and rehabilitation targets measured over time.</p><a href="https://nhess.copernicus.org/articles/21/1531/2021/" target="_blank" rel="noopener">Research on rainfall and landslides in Itogon</a></div>
+        </details>
+        <details>
+          <summary><span>03</span><strong>People, land, and closure</strong></summary>
+          <div><p>Host communities may gain jobs and revenue while people farther downstream face different risks. Effects on land access, farms, and water can last after extraction ends.</p><p><b>Look for</b> who was consulted, who monitors commitments, and who pays for rehabilitation and post-closure care.</p><a href="https://lawphil.net/statutes/repacts/ra1995/ra_7942_1995.html" target="_blank" rel="noopener">Philippine Mining Act</a></div>
+        </details>
+        <details>
+          <summary><span>04</span><strong>Combined pressure on a watershed</strong></summary>
+          <div><p>Several mines, roads, and waste areas can drain into the same river. Their clearing, sediment, and water use can add up alongside farming, construction, and other activity upstream.</p><p><b>Look for</b> an assessment that considers the whole watershed, including nearby activity and existing pollution.</p><a href="https://www.epa.gov/sites/default/files/2014-04/documents/miningvol1.pdf" target="_blank" rel="noopener">Technical guide to mining impact assessments</a></div>
+        </details>
+      </div>
+    </section>
+
+    <section id="sources" class="sources-section" aria-labelledby="sources-title">
+      <div class="wrap sources-grid">
+        <div>
+          <h2 id="sources-title">Follow the evidence</h2>
+          <p>Start with the records for the specific project. A permit tells you what was authorized. Monitoring and inspections tell you how the project performed.</p>
+        </div>
+        <div class="source-list">
+          <a href="https://eiais.emb.gov.ph/internal/public/Approved.aspx" target="_blank" rel="noopener"><strong>DENR Environmental Management Bureau</strong><span>Find Environmental Compliance Certificates and approval records.</span></a>
+          <a href="https://ph-eiti.dof.gov.ph/edge.html" target="_blank" rel="noopener"><strong>Philippine Extractive Industries Transparency Initiative</strong><span>Explore agreements, project disclosures, and extractive revenues.</span></a>
+          <a href="https://mgb.gov.ph/" target="_blank" rel="noopener"><strong>Mines and Geosciences Bureau</strong><span>Find mining and geohazard information and regional offices.</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><a class="brand" href="#top"><img src="./assets/bakas.svg" alt="" width="34" height="34"><span>Bakas<small>Philippine Mining Atlas</small></span></a><p>Case sources reviewed November 2026</p><a href="#top">Back to top</a></div>
+  </footer>
+</body>
+</html>
